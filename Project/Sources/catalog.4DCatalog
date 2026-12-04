@@ -1,0 +1,756 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="FMP_Tuition" uuid="B0000000000000000000000000000000" collation_locale="ja">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Courses" uuid="A0010000000000000000000000000000" id="1">
+		<field name="id" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmId" uuid="F0010002000000000000000000000000" type="14" never_null="true" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="legacyId" uuid="F0010003000000000000000000000000" type="4" never_null="true" id="3">
+			<field_extra>
+				<comment format="text">kp_月謝コース管理ID</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0010004000000000000000000000000" type="14" never_null="true" id="4">
+			<field_extra>
+				<comment format="text">コース</comment>
+			</field_extra>
+		</field>
+		<field name="monthlyFee" uuid="F0010005000000000000000000000000" type="4" never_null="true" id="5">
+			<field_extra>
+				<comment format="text">月謝 (税込)</comment>
+			</field_extra>
+		</field>
+		<field name="availability" uuid="F0010006000000000000000000000000" type="14" never_null="true" id="6">
+			<field_extra>
+				<comment format="text">提供状況 (提供中 / 廃止)</comment>
+			</field_extra>
+		</field>
+		<field name="isClosed" uuid="F0010007000000000000000000000000" type="1" never_null="true" id="7">
+			<field_extra>
+				<comment format="text">isClosed</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0010008000000000000000000000000" type="14" never_null="true" id="8">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0010009000000000000000000000000" type="14" never_null="true" id="9">
+			<field_extra>
+				<comment format="text">作成者</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0010010000000000000000000000000" type="14" never_null="true" id="10">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0010011000000000000000000000000" type="14" never_null="true" id="11">
+			<field_extra>
+				<comment format="text">修正者</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="id" field_uuid="F0010001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text">月謝コース</comment>
+		</table_extra>
+	</table>
+	<table name="Materials" uuid="A0020000000000000000000000000000" id="2">
+		<field name="id" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmId" uuid="F0020002000000000000000000000000" type="14" never_null="true" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="legacyId" uuid="F0020003000000000000000000000000" type="4" never_null="true" id="3">
+			<field_extra>
+				<comment format="text">kp_教材管理ID</comment>
+			</field_extra>
+		</field>
+		<field name="category" uuid="F0020004000000000000000000000000" type="14" never_null="true" id="4">
+			<field_extra>
+				<comment format="text">カテゴリ (コース名)</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0020005000000000000000000000000" type="14" never_null="true" id="5">
+			<field_extra>
+				<comment format="text">名称</comment>
+			</field_extra>
+		</field>
+		<field name="price" uuid="F0020006000000000000000000000000" type="4" never_null="true" id="6">
+			<field_extra>
+				<comment format="text">金額 (税込)</comment>
+			</field_extra>
+		</field>
+		<field name="availability" uuid="F0020007000000000000000000000000" type="14" never_null="true" id="7">
+			<field_extra>
+				<comment format="text">提供状況 (提供中 / 廃止)</comment>
+			</field_extra>
+		</field>
+		<field name="isClosed" uuid="F0020008000000000000000000000000" type="1" never_null="true" id="8">
+			<field_extra>
+				<comment format="text">isClosed</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0020009000000000000000000000000" type="14" never_null="true" id="9">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0020010000000000000000000000000" type="14" never_null="true" id="10">
+			<field_extra>
+				<comment format="text">作成者</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0020011000000000000000000000000" type="14" never_null="true" id="11">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0020012000000000000000000000000" type="14" never_null="true" id="12">
+			<field_extra>
+				<comment format="text">修正者</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="id" field_uuid="F0020001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text">教材</comment>
+		</table_extra>
+	</table>
+	<table name="Students" uuid="A0030000000000000000000000000000" id="3">
+		<field name="id" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmId" uuid="F0030002000000000000000000000000" type="14" never_null="true" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="legacyId" uuid="F0030003000000000000000000000000" type="4" never_null="true" id="3">
+			<field_extra>
+				<comment format="text">kp_生徒管理ID</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0030004000000000000000000000000" type="14" never_null="true" id="4">
+			<field_extra>
+				<comment format="text">生徒氏名</comment>
+			</field_extra>
+		</field>
+		<field name="kana" uuid="F0030005000000000000000000000000" type="14" never_null="true" id="5">
+			<field_extra>
+				<comment format="text">生徒氏名フリガナ</comment>
+			</field_extra>
+		</field>
+		<field name="birthDate" uuid="F0030006000000000000000000000000" type="8" never_null="true" id="6">
+			<field_extra>
+				<comment format="text">生年月日</comment>
+			</field_extra>
+		</field>
+		<field name="postalCode" uuid="F0030007000000000000000000000000" type="14" never_null="true" id="7">
+			<field_extra>
+				<comment format="text">郵便番号</comment>
+			</field_extra>
+		</field>
+		<field name="address" uuid="F0030008000000000000000000000000" type="14" never_null="true" id="8">
+			<field_extra>
+				<comment format="text">住所</comment>
+			</field_extra>
+		</field>
+		<field name="phone" uuid="F0030009000000000000000000000000" type="14" never_null="true" id="9">
+			<field_extra>
+				<comment format="text">電話番号</comment>
+			</field_extra>
+		</field>
+		<field name="email" uuid="F0030010000000000000000000000000" type="14" never_null="true" id="10">
+			<field_extra>
+				<comment format="text">メールアドレス</comment>
+			</field_extra>
+		</field>
+		<field name="joinDate" uuid="F0030011000000000000000000000000" type="8" never_null="true" id="11">
+			<field_extra>
+				<comment format="text">入会日</comment>
+			</field_extra>
+		</field>
+		<field name="leaveDate" uuid="F0030012000000000000000000000000" type="8" never_null="true" id="12">
+			<field_extra>
+				<comment format="text">退会日</comment>
+			</field_extra>
+		</field>
+		<field name="enrolled" uuid="F0030013000000000000000000000000" type="1" never_null="true" id="13">
+			<field_extra>
+				<comment format="text">在籍_flg</comment>
+			</field_extra>
+		</field>
+		<field name="enrollStatus" uuid="F0030014000000000000000000000000" type="14" never_null="true" id="14">
+			<field_extra>
+				<comment format="text">在籍状況 (在籍 / 退会)</comment>
+			</field_extra>
+		</field>
+		<field name="paymentMethod" uuid="F0030015000000000000000000000000" type="14" never_null="true" id="15">
+			<field_extra>
+				<comment format="text">支払方法 (未設定 / 現金 / 口座振込)</comment>
+			</field_extra>
+		</field>
+		<field name="courseID" uuid="F0030016000000000000000000000000" type="4" never_null="true" id="16">
+			<field_extra>
+				<comment format="text">kf_月謝コース管理ID resolved to Courses.id</comment>
+			</field_extra>
+		</field>
+		<field name="courseFmRef" uuid="F0030017000000000000000000000000" type="4" never_null="true" id="17">
+			<field_extra>
+				<comment format="text">kf_月謝コース管理ID (verbatim legacy token)</comment>
+			</field_extra>
+		</field>
+		<field name="lastTuitionDate" uuid="F0030018000000000000000000000000" type="8" never_null="true" id="18">
+			<field_extra>
+				<comment format="text">最終月謝登録日</comment>
+			</field_extra>
+		</field>
+		<field name="tuitionFlag" uuid="F0030019000000000000000000000000" type="1" never_null="true" id="19">
+			<field_extra>
+				<comment format="text">月謝登録_flg (selection for bulk tuition registration)</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0030020000000000000000000000000" type="14" never_null="true" id="20">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0030021000000000000000000000000" type="14" never_null="true" id="21">
+			<field_extra>
+				<comment format="text">作成者</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0030022000000000000000000000000" type="14" never_null="true" id="22">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0030023000000000000000000000000" type="14" never_null="true" id="23">
+			<field_extra>
+				<comment format="text">修正者</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="id" field_uuid="F0030001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text">生徒</comment>
+		</table_extra>
+	</table>
+	<table name="BankAccounts" uuid="A0040000000000000000000000000000" id="4">
+		<field name="id" uuid="F0040001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmId" uuid="F0040002000000000000000000000000" type="14" never_null="true" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="legacyId" uuid="F0040003000000000000000000000000" type="4" never_null="true" id="3">
+			<field_extra>
+				<comment format="text">kp_口座管理ID</comment>
+			</field_extra>
+		</field>
+		<field name="studentID" uuid="F0040004000000000000000000000000" type="4" never_null="true" id="4">
+			<field_extra>
+				<comment format="text">kf_生徒管理ID resolved to Students.id (0 = orphan)</comment>
+			</field_extra>
+		</field>
+		<field name="studentFmRef" uuid="F0040005000000000000000000000000" type="4" never_null="true" id="5">
+			<field_extra>
+				<comment format="text">kf_生徒管理ID (verbatim legacy token)</comment>
+			</field_extra>
+		</field>
+		<field name="bankName" uuid="F0040006000000000000000000000000" type="14" never_null="true" id="6">
+			<field_extra>
+				<comment format="text">金融機関名</comment>
+			</field_extra>
+		</field>
+		<field name="bankCode" uuid="F0040007000000000000000000000000" type="14" never_null="true" id="7">
+			<field_extra>
+				<comment format="text">金融機関コード</comment>
+			</field_extra>
+		</field>
+		<field name="branchName" uuid="F0040008000000000000000000000000" type="14" never_null="true" id="8">
+			<field_extra>
+				<comment format="text">支店名</comment>
+			</field_extra>
+		</field>
+		<field name="branchCode" uuid="F0040009000000000000000000000000" type="14" never_null="true" id="9">
+			<field_extra>
+				<comment format="text">支店コード_店番</comment>
+			</field_extra>
+		</field>
+		<field name="accountType" uuid="F0040010000000000000000000000000" type="14" never_null="true" id="10">
+			<field_extra>
+				<comment format="text">口座種別</comment>
+			</field_extra>
+		</field>
+		<field name="accountNumber" uuid="F0040011000000000000000000000000" type="14" never_null="true" id="11">
+			<field_extra>
+				<comment format="text">口座番号</comment>
+			</field_extra>
+		</field>
+		<field name="accountHolder" uuid="F0040012000000000000000000000000" type="14" never_null="true" id="12">
+			<field_extra>
+				<comment format="text">口座名義</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0040013000000000000000000000000" type="14" never_null="true" id="13">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0040014000000000000000000000000" type="14" never_null="true" id="14">
+			<field_extra>
+				<comment format="text">作成者</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0040015000000000000000000000000" type="14" never_null="true" id="15">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0040016000000000000000000000000" type="14" never_null="true" id="16">
+			<field_extra>
+				<comment format="text">修正者</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="id" field_uuid="F0040001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text">口座</comment>
+		</table_extra>
+	</table>
+	<table name="Charges" uuid="A0050000000000000000000000000000" id="5">
+		<field name="id" uuid="F0050001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmId" uuid="F0050002000000000000000000000000" type="14" never_null="true" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="legacyId" uuid="F0050003000000000000000000000000" type="4" never_null="true" id="3">
+			<field_extra>
+				<comment format="text">kp_利用料金管理ID</comment>
+			</field_extra>
+		</field>
+		<field name="studentID" uuid="F0050004000000000000000000000000" type="4" never_null="true" id="4">
+			<field_extra>
+				<comment format="text">kf_生徒管理ID resolved to Students.id</comment>
+			</field_extra>
+		</field>
+		<field name="studentFmRef" uuid="F0050005000000000000000000000000" type="4" never_null="true" id="5">
+			<field_extra>
+				<comment format="text">kf_生徒管理ID (verbatim legacy token)</comment>
+			</field_extra>
+		</field>
+		<field name="materialID" uuid="F0050006000000000000000000000000" type="4" never_null="true" id="6">
+			<field_extra>
+				<comment format="text">kf_教材管理ID resolved to Materials.id (0 for 月謝)</comment>
+			</field_extra>
+		</field>
+		<field name="materialFmRef" uuid="F0050007000000000000000000000000" type="4" never_null="true" id="7">
+			<field_extra>
+				<comment format="text">kf_教材管理ID (verbatim legacy token)</comment>
+			</field_extra>
+		</field>
+		<field name="billingID" uuid="F0050008000000000000000000000000" type="4" never_null="true" id="8">
+			<field_extra>
+				<comment format="text">kf_請求データ管理ID resolved to Billings.id (0 = none/orphan)</comment>
+			</field_extra>
+		</field>
+		<field name="billingFmRef" uuid="F0050009000000000000000000000000" type="4" never_null="true" id="9">
+			<field_extra>
+				<comment format="text">kf_請求データ管理ID (verbatim legacy token)</comment>
+			</field_extra>
+		</field>
+		<field name="useDate" uuid="F0050010000000000000000000000000" type="8" never_null="true" id="10">
+			<field_extra>
+				<comment format="text">利用日</comment>
+			</field_extra>
+		</field>
+		<field name="chargeKind" uuid="F0050011000000000000000000000000" type="14" never_null="true" id="11">
+			<field_extra>
+				<comment format="text">種類 (【月謝】 / 【教材】)</comment>
+			</field_extra>
+		</field>
+		<field name="itemName" uuid="F0050012000000000000000000000000" type="14" never_null="true" id="12">
+			<field_extra>
+				<comment format="text">名称</comment>
+			</field_extra>
+		</field>
+		<field name="category" uuid="F0050013000000000000000000000000" type="14" never_null="true" id="13">
+			<field_extra>
+				<comment format="text">カテゴリ (教材のみ)</comment>
+			</field_extra>
+		</field>
+		<field name="amount" uuid="F0050014000000000000000000000000" type="4" never_null="true" id="14">
+			<field_extra>
+				<comment format="text">金額 (税込)</comment>
+			</field_extra>
+		</field>
+		<field name="paymentMethod" uuid="F0050015000000000000000000000000" type="14" never_null="true" id="15">
+			<field_extra>
+				<comment format="text">支払方法 (未設定 / 現金 / 口座振込)</comment>
+			</field_extra>
+		</field>
+		<field name="status" uuid="F0050016000000000000000000000000" type="14" never_null="true" id="16">
+			<field_extra>
+				<comment format="text">ステータス (未請求 / 未入金 / 入金済 / NG)</comment>
+			</field_extra>
+		</field>
+		<field name="paidDate" uuid="F0050017000000000000000000000000" type="8" never_null="true" id="17">
+			<field_extra>
+				<comment format="text">入金日</comment>
+			</field_extra>
+		</field>
+		<field name="billedDate" uuid="F0050018000000000000000000000000" type="8" never_null="true" id="18">
+			<field_extra>
+				<comment format="text">請求データ作成日</comment>
+			</field_extra>
+		</field>
+		<field name="billingFlag" uuid="F0050019000000000000000000000000" type="1" never_null="true" id="19">
+			<field_extra>
+				<comment format="text">請求データ作成_flg (データ作成 checkbox)</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0050020000000000000000000000000" type="14" never_null="true" id="20">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0050021000000000000000000000000" type="14" never_null="true" id="21">
+			<field_extra>
+				<comment format="text">作成者</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0050022000000000000000000000000" type="14" never_null="true" id="22">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0050023000000000000000000000000" type="14" never_null="true" id="23">
+			<field_extra>
+				<comment format="text">修正者</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="id" field_uuid="F0050001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text">利用料金</comment>
+		</table_extra>
+	</table>
+	<table name="Billings" uuid="A0060000000000000000000000000000" id="6">
+		<field name="id" uuid="F0060001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmId" uuid="F0060002000000000000000000000000" type="14" never_null="true" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="legacyId" uuid="F0060003000000000000000000000000" type="4" never_null="true" id="3">
+			<field_extra>
+				<comment format="text">kp_請求データ管理ID</comment>
+			</field_extra>
+		</field>
+		<field name="studentID" uuid="F0060004000000000000000000000000" type="4" never_null="true" id="4">
+			<field_extra>
+				<comment format="text">生徒管理ID resolved to Students.id</comment>
+			</field_extra>
+		</field>
+		<field name="studentFmRef" uuid="F0060005000000000000000000000000" type="4" never_null="true" id="5">
+			<field_extra>
+				<comment format="text">生徒管理ID (verbatim legacy token)</comment>
+			</field_extra>
+		</field>
+		<field name="batchID" uuid="F0060006000000000000000000000000" type="4" never_null="true" id="6">
+			<field_extra>
+				<comment format="text">BillingBatches.id of the run that created it (0 = unknown)</comment>
+			</field_extra>
+		</field>
+		<field name="amount" uuid="F0060007000000000000000000000000" type="4" never_null="true" id="7">
+			<field_extra>
+				<comment format="text">請求金額</comment>
+			</field_extra>
+		</field>
+		<field name="batchStamp" uuid="F0060008000000000000000000000000" type="14" never_null="true" id="8">
+			<field_extra>
+				<comment format="text">請求データ作成日時_照合用</comment>
+			</field_extra>
+		</field>
+		<field name="paymentMethod" uuid="F0060009000000000000000000000000" type="14" never_null="true" id="9">
+			<field_extra>
+				<comment format="text">支払方法</comment>
+			</field_extra>
+		</field>
+		<field name="status" uuid="F0060010000000000000000000000000" type="14" never_null="true" id="10">
+			<field_extra>
+				<comment format="text">ステータス</comment>
+			</field_extra>
+		</field>
+		<field name="fileDate" uuid="F0060011000000000000000000000000" type="8" never_null="true" id="11">
+			<field_extra>
+				<comment format="text">請求ファイル作成日</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0060012000000000000000000000000" type="14" never_null="true" id="12">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0060013000000000000000000000000" type="14" never_null="true" id="13">
+			<field_extra>
+				<comment format="text">作成者</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0060014000000000000000000000000" type="14" never_null="true" id="14">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0060015000000000000000000000000" type="14" never_null="true" id="15">
+			<field_extra>
+				<comment format="text">修正者</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="id" field_uuid="F0060001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text">請求データ</comment>
+		</table_extra>
+	</table>
+	<table name="BillingBatches" uuid="A0070000000000000000000000000000" id="7">
+		<field name="id" uuid="F0070001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmId" uuid="F0070002000000000000000000000000" type="14" never_null="true" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="containerToken" uuid="F0070003000000000000000000000000" type="14" never_null="true" id="3">
+			<field_extra>
+				<comment format="text">請求データ (container reference token; file content not exported)</comment>
+			</field_extra>
+		</field>
+		<field name="fileName" uuid="F0070004000000000000000000000000" type="14" never_null="true" id="4">
+			<field_extra>
+				<comment format="text">generated file name</comment>
+			</field_extra>
+		</field>
+		<field name="csvText" uuid="F0070005000000000000000000000000" type="14" never_null="true" id="5">
+			<field_extra>
+				<comment format="text">generated billing file (CSV, UTF-8)</comment>
+			</field_extra>
+		</field>
+		<field name="recordCount" uuid="F0070006000000000000000000000000" type="4" never_null="true" id="6">
+			<field_extra>
+				<comment format="text">number of billing rows in the file</comment>
+			</field_extra>
+		</field>
+		<field name="totalAmount" uuid="F0070007000000000000000000000000" type="4" never_null="true" id="7">
+			<field_extra>
+				<comment format="text">sum of 請求金額</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0070008000000000000000000000000" type="14" never_null="true" id="8">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0070009000000000000000000000000" type="14" never_null="true" id="9">
+			<field_extra>
+				<comment format="text">作成者</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0070010000000000000000000000000" type="14" never_null="true" id="10">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (FileMaker text, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0070011000000000000000000000000" type="14" never_null="true" id="11">
+			<field_extra>
+				<comment format="text">修正者</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="id" field_uuid="F0070001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text">請求データ作成履歴</comment>
+		</table_extra>
+	</table>
+	<relation uuid="D0010000000000000000000000000000" name_Nto1="course" name_1toN="students" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0030016000000000000000000000000" name="courseID">
+				<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="id">
+				<table_ref uuid="A0010000000000000000000000000000" name="Courses"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0020000000000000000000000000000" name_Nto1="student" name_1toN="accounts" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0040004000000000000000000000000" name="studentID">
+				<table_ref uuid="A0040000000000000000000000000000" name="BankAccounts"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="id">
+				<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0030000000000000000000000000000" name_Nto1="student" name_1toN="charges" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0050004000000000000000000000000" name="studentID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="id">
+				<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0040000000000000000000000000000" name_Nto1="material" name_1toN="charges" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0050006000000000000000000000000" name="materialID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="id">
+				<table_ref uuid="A0020000000000000000000000000000" name="Materials"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0050000000000000000000000000000" name_Nto1="billing" name_1toN="charges" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0050008000000000000000000000000" name="billingID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0060001000000000000000000000000" name="id">
+				<table_ref uuid="A0060000000000000000000000000000" name="Billings"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0060000000000000000000000000000" name_Nto1="student" name_1toN="billings" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0060004000000000000000000000000" name="studentID">
+				<table_ref uuid="A0060000000000000000000000000000" name="Billings"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="id">
+				<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0070000000000000000000000000000" name_Nto1="batch" name_1toN="billings" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0060006000000000000000000000000" name="batchID">
+				<table_ref uuid="A0060000000000000000000000000000" name="Billings"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0070001000000000000000000000000" name="id">
+				<table_ref uuid="A0070000000000000000000000000000" name="BillingBatches"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="7">
+		<field_ref uuid="F0010001000000000000000000000000" name="id">
+			<table_ref uuid="A0010000000000000000000000000000" name="Courses"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="7">
+		<field_ref uuid="F0020001000000000000000000000000" name="id">
+			<table_ref uuid="A0020000000000000000000000000000" name="Materials"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0030001000000000000000000000000" type="7">
+		<field_ref uuid="F0030001000000000000000000000000" name="id">
+			<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0040001000000000000000000000000" type="7">
+		<field_ref uuid="F0040001000000000000000000000000" name="id">
+			<table_ref uuid="A0040000000000000000000000000000" name="BankAccounts"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0050001000000000000000000000000" type="7">
+		<field_ref uuid="F0050001000000000000000000000000" name="id">
+			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0060001000000000000000000000000" type="7">
+		<field_ref uuid="F0060001000000000000000000000000" name="id">
+			<table_ref uuid="A0060000000000000000000000000000" name="Billings"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0070001000000000000000000000000" type="7">
+		<field_ref uuid="F0070001000000000000000000000000" name="id">
+			<table_ref uuid="A0070000000000000000000000000000" name="BillingBatches"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0030016000000000000000000000000" type="3">
+		<field_ref uuid="F0030016000000000000000000000000" name="courseID">
+			<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0040004000000000000000000000000" type="3">
+		<field_ref uuid="F0040004000000000000000000000000" name="studentID">
+			<table_ref uuid="A0040000000000000000000000000000" name="BankAccounts"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0050004000000000000000000000000" type="3">
+		<field_ref uuid="F0050004000000000000000000000000" name="studentID">
+			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0050006000000000000000000000000" type="3">
+		<field_ref uuid="F0050006000000000000000000000000" name="materialID">
+			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0050008000000000000000000000000" type="3">
+		<field_ref uuid="F0050008000000000000000000000000" name="billingID">
+			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0060004000000000000000000000000" type="3">
+		<field_ref uuid="F0060004000000000000000000000000" name="studentID">
+			<table_ref uuid="A0060000000000000000000000000000" name="Billings"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0060006000000000000000000000000" type="3">
+		<field_ref uuid="F0060006000000000000000000000000" name="batchID">
+			<table_ref uuid="A0060000000000000000000000000000" name="Billings"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0050016000000000000000000000000" type="7">
+		<field_ref uuid="F0050016000000000000000000000000" name="status">
+			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0050010000000000000000000000000" type="7">
+		<field_ref uuid="F0050010000000000000000000000000" name="useDate">
+			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0030005000000000000000000000000" type="7">
+		<field_ref uuid="F0030005000000000000000000000000" name="kana">
+			<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0030003000000000000000000000000" type="7">
+		<field_ref uuid="F0030003000000000000000000000000" name="legacyId">
+			<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0050015000000000000000000000000" type="7">
+		<field_ref uuid="F0050015000000000000000000000000" name="paymentMethod">
+			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="false"/>
+	</base_extra>
+</base>

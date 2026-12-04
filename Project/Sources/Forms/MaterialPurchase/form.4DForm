@@ -1,0 +1,201 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "教材購入",
+	"destination": "detailScreen",
+	"colorScheme": "light",
+	"menuBar": "Menu Bar #1",
+	"width": 560,
+	"height": 330,
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bannerBg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 560,
+					"height": 56,
+					"fill": "#AFCFE5",
+					"stroke": "transparent"
+				},
+				"bannerTitle": {
+					"type": "text",
+					"left": 20,
+					"top": 12,
+					"width": 400,
+					"height": 32,
+					"text": "教材購入",
+					"fontSize": 22,
+					"stroke": "#FFFFFF",
+					"textAlign": "left"
+				},
+				"lblStudent": {
+					"type": "text",
+					"left": 20,
+					"top": 83,
+					"width": 90,
+					"height": 18,
+					"text": "生徒",
+					"fontSize": 12,
+					"stroke": "#6B6B6B",
+					"textAlign": "right"
+				},
+				"ddStudent": {
+					"type": "dropdown",
+					"left": 120,
+					"top": 80,
+					"width": 300,
+					"height": 24,
+					"dataSource": "Form.ddStudent",
+					"dataSourceTypeHint": "object",
+					"fontSize": 13,
+					"method": "ObjectMethods/ddStudent.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"lblMaterial": {
+					"type": "text",
+					"left": 20,
+					"top": 119,
+					"width": 90,
+					"height": 18,
+					"text": "教材",
+					"fontSize": 12,
+					"stroke": "#6B6B6B",
+					"textAlign": "right"
+				},
+				"ddMaterial": {
+					"type": "dropdown",
+					"left": 120,
+					"top": 116,
+					"width": 400,
+					"height": 24,
+					"dataSource": "Form.ddMaterial",
+					"dataSourceTypeHint": "object",
+					"fontSize": 13,
+					"method": "ObjectMethods/ddMaterial.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"lblDate": {
+					"type": "text",
+					"left": 20,
+					"top": 155,
+					"width": 90,
+					"height": 18,
+					"text": "利用日",
+					"fontSize": 12,
+					"stroke": "#6B6B6B",
+					"textAlign": "right"
+				},
+				"useDate": {
+					"type": "input",
+					"left": 120,
+					"top": 152,
+					"width": 140,
+					"height": 24,
+					"dataSource": "Form.useDate",
+					"dataSourceTypeHint": "date",
+					"fontSize": 13,
+					"multiline": "no",
+					"enterable": true,
+					"fill": "#FFFFFF",
+					"stroke": "#1A1A1A",
+					"dateFormat": "systemShort blankIfNull"
+				},
+				"lblInfo": {
+					"type": "text",
+					"left": 20,
+					"top": 193,
+					"width": 90,
+					"height": 18,
+					"text": "金額・支払方法",
+					"fontSize": 12,
+					"stroke": "#6B6B6B",
+					"textAlign": "right"
+				},
+				"info": {
+					"type": "input",
+					"left": 120,
+					"top": 190,
+					"width": 400,
+					"height": 22,
+					"dataSource": "Form.info",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"enterable": false,
+					"fill": "transparent",
+					"stroke": "#1A1A1A",
+					"focusable": false,
+					"borderStyle": "none",
+					"textAlign": "left"
+				},
+				"msgText": {
+					"type": "input",
+					"left": 20,
+					"top": 236,
+					"width": 520,
+					"height": 20,
+					"dataSource": "Form.message",
+					"dataSourceTypeHint": "text",
+					"fontSize": 12,
+					"multiline": "no",
+					"enterable": false,
+					"fill": "transparent",
+					"stroke": "#D9534F",
+					"focusable": false,
+					"borderStyle": "none",
+					"textAlign": "left"
+				},
+				"btnCancel": {
+					"type": "button",
+					"left": 320,
+					"top": 280,
+					"width": 100,
+					"height": 28,
+					"text": "キャンセル",
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"focusable": false,
+					"action": "cancel"
+				},
+				"btnRegister": {
+					"type": "button",
+					"left": 440,
+					"top": 280,
+					"width": 100,
+					"height": 28,
+					"text": "登録",
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"focusable": false,
+					"method": "ObjectMethods/btnRegister.4dm",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		}
+	],
+	"method": "method.4dm"
+}

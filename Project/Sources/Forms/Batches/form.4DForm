@@ -1,0 +1,323 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "請求データ作成履歴",
+	"destination": "detailScreen",
+	"colorScheme": "light",
+	"menuBar": "Menu Bar #1",
+	"width": 1100,
+	"height": 720,
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bannerBg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1100,
+					"height": 68,
+					"fill": "#AFCFE5",
+					"stroke": "transparent"
+				},
+				"bannerTitle": {
+					"type": "text",
+					"left": 350,
+					"top": 14,
+					"width": 400,
+					"height": 40,
+					"text": "請求データ作成履歴",
+					"fontSize": 28,
+					"stroke": "#FFFFFF",
+					"textAlign": "center"
+				},
+				"btnHome": {
+					"type": "button",
+					"left": 16,
+					"top": 20,
+					"width": 110,
+					"height": 28,
+					"text": "‹  Home",
+					"fontSize": 16,
+					"stroke": "#FFFFFF",
+					"focusable": false,
+					"method": "ObjectMethods/btnHome.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "toolbar",
+					"textAlign": "left"
+				},
+				"btnSaveFile": {
+					"type": "button",
+					"left": 960,
+					"top": 20,
+					"width": 112,
+					"height": 28,
+					"text": "ファイル保存",
+					"fontSize": 15,
+					"stroke": "#FFFFFF",
+					"focusable": false,
+					"method": "ObjectMethods/btnSaveFile.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "toolbar"
+				},
+				"countText": {
+					"type": "input",
+					"left": 20,
+					"top": 80,
+					"width": 500,
+					"height": 20,
+					"dataSource": "Form.countText",
+					"dataSourceTypeHint": "text",
+					"fontSize": 12,
+					"multiline": "no",
+					"enterable": false,
+					"fill": "transparent",
+					"stroke": "#6B6B6B",
+					"focusable": false,
+					"borderStyle": "none",
+					"textAlign": "left"
+				},
+				"batchList": {
+					"type": "listbox",
+					"left": 20,
+					"top": 104,
+					"width": 520,
+					"height": 300,
+					"listboxType": "collection",
+					"dataSource": "Form.batches",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"rowHeight": "28px",
+					"verticalAlign": "middle",
+					"fontSize": 13,
+					"hideFocusRing": true,
+					"scrollbarHorizontal": "hidden",
+					"columns": [
+						{
+							"name": "cAt",
+							"dataSource": "This.createdAt",
+							"dataSourceTypeHint": "text",
+							"width": 150,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "center",
+							"header": {
+								"name": "h_cAt",
+								"text": "作成日時",
+								"textAlign": "center"
+							}
+						},
+						{
+							"name": "cCount",
+							"dataSource": "This.recordCount",
+							"dataSourceTypeHint": "integer",
+							"width": 50,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "right",
+							"header": {
+								"name": "h_cCount",
+								"text": "件数",
+								"textAlign": "right"
+							}
+						},
+						{
+							"name": "cTotal",
+							"dataSource": "This.totalAmount",
+							"dataSourceTypeHint": "number",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "right",
+							"header": {
+								"name": "h_cTotal",
+								"text": "請求金額合計",
+								"textAlign": "right"
+							},
+							"numberFormat": "###,##0"
+						},
+						{
+							"name": "cFile",
+							"dataSource": "This.fileLabel",
+							"dataSourceTypeHint": "text",
+							"width": 190,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "left",
+							"header": {
+								"name": "h_cFile",
+								"text": "請求ファイル",
+								"textAlign": "left"
+							}
+						}
+					],
+					"currentItemSource": "Form.current",
+					"method": "ObjectMethods/batchList.4dm",
+					"events": [
+						"onSelectionChange"
+					]
+				},
+				"billTitle": {
+					"type": "text",
+					"left": 560,
+					"top": 80,
+					"width": 300,
+					"height": 20,
+					"text": "請求データ",
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"textAlign": "left",
+					"fontWeight": "bold"
+				},
+				"billingList": {
+					"type": "listbox",
+					"left": 560,
+					"top": 104,
+					"width": 520,
+					"height": 300,
+					"listboxType": "collection",
+					"dataSource": "Form.billings",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"rowHeight": "28px",
+					"verticalAlign": "middle",
+					"fontSize": 13,
+					"hideFocusRing": true,
+					"scrollbarHorizontal": "hidden",
+					"columns": [
+						{
+							"name": "bId",
+							"dataSource": "This.legacyId",
+							"dataSourceTypeHint": "integer",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "right",
+							"header": {
+								"name": "h_bId",
+								"text": "ID",
+								"textAlign": "right"
+							}
+						},
+						{
+							"name": "bName",
+							"dataSource": "This.student.name",
+							"dataSourceTypeHint": "text",
+							"width": 120,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "left",
+							"header": {
+								"name": "h_bName",
+								"text": "生徒氏名",
+								"textAlign": "left"
+							}
+						},
+						{
+							"name": "bPay",
+							"dataSource": "This.paymentMethod",
+							"dataSourceTypeHint": "text",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "center",
+							"header": {
+								"name": "h_bPay",
+								"text": "支払方法",
+								"textAlign": "center"
+							}
+						},
+						{
+							"name": "bAmount",
+							"dataSource": "This.amount",
+							"dataSourceTypeHint": "number",
+							"width": 100,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "right",
+							"header": {
+								"name": "h_bAmount",
+								"text": "請求金額",
+								"textAlign": "right"
+							},
+							"numberFormat": "###,##0"
+						},
+						{
+							"name": "bDate",
+							"dataSource": "This.fileDate",
+							"dataSourceTypeHint": "date",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "center",
+							"header": {
+								"name": "h_bDate",
+								"text": "ファイル作成日",
+								"textAlign": "center"
+							},
+							"dateFormat": "systemShort blankIfNull"
+						}
+					]
+				},
+				"csvTitle": {
+					"type": "text",
+					"left": 20,
+					"top": 420,
+					"width": 400,
+					"height": 20,
+					"text": "請求ファイル（CSV）",
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"textAlign": "left",
+					"fontWeight": "bold"
+				},
+				"csvText": {
+					"type": "input",
+					"left": 20,
+					"top": 444,
+					"width": 1044,
+					"height": 256,
+					"dataSource": "Form.csvText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"multiline": "yes",
+					"scrollbarVertical": "automatic",
+					"fontFamily": "Menlo",
+					"fontSize": 12,
+					"fill": "#FFFFFF",
+					"stroke": "#1A1A1A",
+					"borderStyle": "solid"
+				}
+			}
+		}
+	],
+	"method": "method.4dm"
+}

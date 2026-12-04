@@ -1,0 +1,312 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "月謝登録",
+	"destination": "detailScreen",
+	"colorScheme": "light",
+	"menuBar": "Menu Bar #1",
+	"width": 900,
+	"height": 640,
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bannerBg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 900,
+					"height": 56,
+					"fill": "#AFCFE5",
+					"stroke": "transparent"
+				},
+				"bannerTitle": {
+					"type": "text",
+					"left": 20,
+					"top": 12,
+					"width": 400,
+					"height": 32,
+					"text": "月謝登録",
+					"fontSize": 22,
+					"stroke": "#FFFFFF",
+					"textAlign": "left"
+				},
+				"intro": {
+					"type": "text",
+					"left": 20,
+					"top": 70,
+					"width": 860,
+					"height": 36,
+					"text": "チェックした在籍中の生徒に、指定した利用日で月謝（コースの月謝・生徒の支払方法）を登録します。\n同じ月に月謝が登録済みの生徒は登録されません。",
+					"fontSize": 12,
+					"stroke": "#6B6B6B",
+					"textAlign": "left"
+				},
+				"dateLabel": {
+					"type": "text",
+					"left": 20,
+					"top": 118,
+					"width": 60,
+					"height": 18,
+					"text": "利用日",
+					"fontSize": 12,
+					"stroke": "#6B6B6B",
+					"textAlign": "left"
+				},
+				"useDate": {
+					"type": "input",
+					"left": 80,
+					"top": 114,
+					"width": 140,
+					"height": 24,
+					"dataSource": "Form.useDate",
+					"dataSourceTypeHint": "date",
+					"fontSize": 13,
+					"multiline": "no",
+					"enterable": true,
+					"fill": "#FFFFFF",
+					"stroke": "#1A1A1A",
+					"dateFormat": "systemShort blankIfNull"
+				},
+				"checkedText": {
+					"type": "input",
+					"left": 240,
+					"top": 116,
+					"width": 300,
+					"height": 20,
+					"dataSource": "Form.checkedText",
+					"dataSourceTypeHint": "text",
+					"fontSize": 12,
+					"multiline": "no",
+					"enterable": false,
+					"fill": "transparent",
+					"stroke": "#6B6B6B",
+					"focusable": false,
+					"borderStyle": "none",
+					"textAlign": "left"
+				},
+				"studentList": {
+					"type": "listbox",
+					"left": 20,
+					"top": 150,
+					"width": 860,
+					"height": 410,
+					"listboxType": "collection",
+					"dataSource": "Form.students",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"rowHeight": "28px",
+					"verticalAlign": "middle",
+					"fontSize": 13,
+					"hideFocusRing": true,
+					"scrollbarHorizontal": "hidden",
+					"columns": [
+						{
+							"name": "cFlag",
+							"dataSource": "This.tuitionFlag",
+							"dataSourceTypeHint": "boolean",
+							"controlType": "checkbox",
+							"width": 60,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"enterable": true,
+							"textAlign": "center",
+							"header": {
+								"name": "h_cFlag",
+								"text": "登録",
+								"textAlign": "center"
+							}
+						},
+						{
+							"name": "cName",
+							"dataSource": "This.name",
+							"dataSourceTypeHint": "text",
+							"width": 120,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "left",
+							"header": {
+								"name": "h_cName",
+								"text": "生徒氏名",
+								"textAlign": "left"
+							}
+						},
+						{
+							"name": "cKana",
+							"dataSource": "This.kana",
+							"dataSourceTypeHint": "text",
+							"width": 160,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "left",
+							"header": {
+								"name": "h_cKana",
+								"text": "フリガナ",
+								"textAlign": "left"
+							}
+						},
+						{
+							"name": "cCourse",
+							"dataSource": "This.course.name",
+							"dataSourceTypeHint": "text",
+							"width": 190,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "left",
+							"header": {
+								"name": "h_cCourse",
+								"text": "コース",
+								"textAlign": "left"
+							}
+						},
+						{
+							"name": "cFee",
+							"dataSource": "This.course.monthlyFee",
+							"dataSourceTypeHint": "number",
+							"width": 80,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "right",
+							"header": {
+								"name": "h_cFee",
+								"text": "月謝",
+								"textAlign": "right"
+							},
+							"numberFormat": "###,##0"
+						},
+						{
+							"name": "cPay",
+							"dataSource": "This.paymentMethod",
+							"dataSourceTypeHint": "text",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "center",
+							"header": {
+								"name": "h_cPay",
+								"text": "支払方法",
+								"textAlign": "center"
+							}
+						},
+						{
+							"name": "cLast",
+							"dataSource": "This.lastTuitionDate",
+							"dataSourceTypeHint": "date",
+							"width": 120,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"textAlign": "center",
+							"header": {
+								"name": "h_cLast",
+								"text": "最終月謝登録日",
+								"textAlign": "center"
+							},
+							"dateFormat": "systemShort blankIfNull"
+						}
+					],
+					"currentItemSource": "Form.current",
+					"method": "ObjectMethods/studentList.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"btnCheckAll": {
+					"type": "button",
+					"left": 20,
+					"top": 576,
+					"width": 100,
+					"height": 28,
+					"text": "全選択",
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"focusable": false,
+					"method": "ObjectMethods/btnCheckAll.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnClearAll": {
+					"type": "button",
+					"left": 130,
+					"top": 576,
+					"width": 120,
+					"height": 28,
+					"text": "全選択クリア",
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"focusable": false,
+					"method": "ObjectMethods/btnClearAll.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"msgText": {
+					"type": "input",
+					"left": 20,
+					"top": 610,
+					"width": 860,
+					"height": 20,
+					"dataSource": "Form.message",
+					"dataSourceTypeHint": "text",
+					"fontSize": 12,
+					"multiline": "no",
+					"enterable": false,
+					"fill": "transparent",
+					"stroke": "#D9534F",
+					"focusable": false,
+					"borderStyle": "none",
+					"textAlign": "left"
+				},
+				"btnCancel": {
+					"type": "button",
+					"left": 660,
+					"top": 576,
+					"width": 100,
+					"height": 28,
+					"text": "キャンセル",
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"focusable": false,
+					"action": "cancel"
+				},
+				"btnRegister": {
+					"type": "button",
+					"left": 780,
+					"top": 576,
+					"width": 100,
+					"height": 28,
+					"text": "登録",
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"focusable": false,
+					"method": "ObjectMethods/btnRegister.4dm",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		}
+	],
+	"method": "method.4dm"
+}
