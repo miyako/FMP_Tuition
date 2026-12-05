@@ -165,7 +165,13 @@ tool4d 21.2 LTS build 100695, skillset miyako/skills (`dist`, mounted as
     for the previous instance to release the data file (`lsof`), about 1
     launch in 10 exited without running its startup method (no output, no
     error). Every capture and the smoke run now retry once; across 4 runs
-    (21.2 / 21 R5 × light / dark) every retry succeeded.
+    (21.2 / 21 R5 × light / dark) every retry succeeded. Another session's
+    4D 21.2 GUI instances (a different project) were running on the same
+    desktop at the time; the 4dcli skill records that concurrent GUI
+    instances contend for the shared `~/Library/Application Support/4D`
+    preferences and caches, the likely cause. They were left alone: the
+    harness only ever kills PIDs whose command line holds its own scratch
+    path.
 19. **Fluent UI is unverified.** The forms opt in and
     `styleSheets_windows.css` has `fluent-ui` rules, but nothing was
     captured on Windows 11.
