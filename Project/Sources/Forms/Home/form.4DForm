@@ -16,7 +16,6 @@
 	],
 	"windowTitle": "月謝管理",
 	"destination": "detailScreen",
-	"colorScheme": "light",
 	"menuBar": "Menu Bar #1",
 	"width": 1000,
 	"height": 660,
@@ -32,8 +31,7 @@
 					"top": 60,
 					"width": 1000,
 					"height": 100,
-					"fill": "#AFCFE5",
-					"stroke": "transparent"
+					"class": "banner"
 				},
 				"bannerTitle": {
 					"type": "text",
@@ -43,8 +41,8 @@
 					"height": 56,
 					"text": "月謝管理",
 					"fontSize": 40,
-					"stroke": "#FFFFFF",
-					"textAlign": "center"
+					"textAlign": "center",
+					"class": "onBanner"
 				},
 				"btnClose": {
 					"type": "button",
@@ -54,13 +52,13 @@
 					"height": 28,
 					"text": "閉じる",
 					"fontSize": 15,
-					"stroke": "#6B6B6B",
 					"focusable": false,
 					"method": "ObjectMethods/btnClose.4dm",
 					"events": [
 						"onClick"
 					],
-					"style": "toolbar"
+					"style": "toolbar",
+					"class": "muted"
 				},
 				"btnAbout": {
 					"type": "button",
@@ -70,13 +68,13 @@
 					"height": 28,
 					"text": "ⓘ このファイルについて",
 					"fontSize": 14,
-					"stroke": "#FFFFFF",
 					"focusable": false,
 					"method": "ObjectMethods/btnAbout.4dm",
 					"events": [
 						"onClick"
 					],
-					"style": "toolbar"
+					"style": "toolbar",
+					"class": "onBanner"
 				},
 				"tileStudents": {
 					"type": "button",
@@ -86,7 +84,6 @@
 					"height": 150,
 					"text": "生徒",
 					"fontSize": 18,
-					"stroke": "#3D85C6",
 					"focusable": false,
 					"method": "ObjectMethods/tileStudents.4dm",
 					"events": [
@@ -95,7 +92,8 @@
 					"style": "bevel",
 					"icon": "/RESOURCES/Images/student.png",
 					"iconFrames": 1,
-					"textPlacement": "bottom"
+					"textPlacement": "bottom",
+					"class": "tile"
 				},
 				"tileStudentsNote": {
 					"type": "text",
@@ -105,8 +103,8 @@
 					"height": 54,
 					"text": "・生徒情報を登録・管理する\n・月謝・購入教材を登録する\n・生徒別請求書を作成する",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"tileCourses": {
 					"type": "button",
@@ -116,7 +114,6 @@
 					"height": 150,
 					"text": "コース/月謝",
 					"fontSize": 18,
-					"stroke": "#3D85C6",
 					"focusable": false,
 					"method": "ObjectMethods/tileCourses.4dm",
 					"events": [
@@ -125,7 +122,8 @@
 					"style": "bevel",
 					"icon": "/RESOURCES/Images/course.png",
 					"iconFrames": 1,
-					"textPlacement": "bottom"
+					"textPlacement": "bottom",
+					"class": "tile"
 				},
 				"tileCoursesNote": {
 					"type": "text",
@@ -135,8 +133,8 @@
 					"height": 18,
 					"text": "・月謝コースを登録・管理する",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"tileMaterials": {
 					"type": "button",
@@ -146,7 +144,6 @@
 					"height": 150,
 					"text": "教材",
 					"fontSize": 18,
-					"stroke": "#3D85C6",
 					"focusable": false,
 					"method": "ObjectMethods/tileMaterials.4dm",
 					"events": [
@@ -155,7 +152,8 @@
 					"style": "bevel",
 					"icon": "/RESOURCES/Images/material.png",
 					"iconFrames": 1,
-					"textPlacement": "bottom"
+					"textPlacement": "bottom",
+					"class": "tile"
 				},
 				"tileMaterialsNote": {
 					"type": "text",
@@ -165,8 +163,8 @@
 					"height": 18,
 					"text": "・教材を登録・管理する",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"tileCharges": {
 					"type": "button",
@@ -176,7 +174,6 @@
 					"height": 150,
 					"text": "利用明細",
 					"fontSize": 18,
-					"stroke": "#3D85C6",
 					"focusable": false,
 					"method": "ObjectMethods/tileCharges.4dm",
 					"events": [
@@ -185,7 +182,8 @@
 					"style": "bevel",
 					"icon": "/RESOURCES/Images/ledger.png",
 					"iconFrames": 1,
-					"textPlacement": "bottom"
+					"textPlacement": "bottom",
+					"class": "tile"
 				},
 				"tileChargesNote": {
 					"type": "text",
@@ -195,8 +193,8 @@
 					"height": 36,
 					"text": "・月謝・購入教材を登録する\n・請求データを作成する",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"tileBatches": {
 					"type": "button",
@@ -206,7 +204,6 @@
 					"height": 150,
 					"text": "請求データ作成履歴",
 					"fontSize": 18,
-					"stroke": "#3D85C6",
 					"focusable": false,
 					"method": "ObjectMethods/tileBatches.4dm",
 					"events": [
@@ -215,7 +212,8 @@
 					"style": "bevel",
 					"icon": "/RESOURCES/Images/history.png",
 					"iconFrames": 1,
-					"textPlacement": "bottom"
+					"textPlacement": "bottom",
+					"class": "tile"
 				},
 				"tileBatchesNote": {
 					"type": "text",
@@ -225,11 +223,12 @@
 					"height": 18,
 					"text": "・請求データを確認する",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				}
 			}
 		}
 	],
-	"method": "method.4dm"
+	"method": "method.4dm",
+	"fluentUI": true
 }

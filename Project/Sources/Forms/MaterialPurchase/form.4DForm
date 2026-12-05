@@ -16,7 +16,6 @@
 	],
 	"windowTitle": "教材購入",
 	"destination": "detailScreen",
-	"colorScheme": "light",
 	"menuBar": "Menu Bar #1",
 	"width": 560,
 	"height": 330,
@@ -32,8 +31,7 @@
 					"top": 0,
 					"width": 560,
 					"height": 56,
-					"fill": "#AFCFE5",
-					"stroke": "transparent"
+					"class": "banner"
 				},
 				"bannerTitle": {
 					"type": "text",
@@ -43,8 +41,8 @@
 					"height": 32,
 					"text": "教材購入",
 					"fontSize": 22,
-					"stroke": "#FFFFFF",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "onBanner"
 				},
 				"lblStudent": {
 					"type": "text",
@@ -54,15 +52,15 @@
 					"height": 18,
 					"text": "生徒",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "right"
+					"textAlign": "right",
+					"class": "muted"
 				},
 				"ddStudent": {
 					"type": "dropdown",
 					"left": 120,
 					"top": 80,
 					"width": 300,
-					"height": 24,
+					"height": 27,
 					"dataSource": "Form.ddStudent",
 					"dataSourceTypeHint": "object",
 					"fontSize": 13,
@@ -79,15 +77,15 @@
 					"height": 18,
 					"text": "教材",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "right"
+					"textAlign": "right",
+					"class": "muted"
 				},
 				"ddMaterial": {
 					"type": "dropdown",
 					"left": 120,
 					"top": 116,
 					"width": 400,
-					"height": 24,
+					"height": 27,
 					"dataSource": "Form.ddMaterial",
 					"dataSourceTypeHint": "object",
 					"fontSize": 13,
@@ -104,8 +102,8 @@
 					"height": 18,
 					"text": "利用日",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "right"
+					"textAlign": "right",
+					"class": "muted"
 				},
 				"useDate": {
 					"type": "input",
@@ -118,8 +116,8 @@
 					"fontSize": 13,
 					"multiline": "no",
 					"enterable": true,
-					"fill": "#FFFFFF",
-					"stroke": "#1A1A1A",
+					"fill": "automatic",
+					"stroke": "automatic",
 					"dateFormat": "systemLong blankIfNull"
 				},
 				"lblInfo": {
@@ -130,8 +128,8 @@
 					"height": 18,
 					"text": "金額・支払方法",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "right"
+					"textAlign": "right",
+					"class": "muted"
 				},
 				"info": {
 					"type": "input",
@@ -145,7 +143,7 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#1A1A1A",
+					"stroke": "automatic",
 					"focusable": false,
 					"borderStyle": "none",
 					"textAlign": "left"
@@ -162,10 +160,10 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#D9534F",
 					"focusable": false,
 					"borderStyle": "none",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "note"
 				},
 				"btnCancel": {
 					"type": "button",
@@ -175,9 +173,9 @@
 					"height": 28,
 					"text": "キャンセル",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
-					"action": "cancel"
+					"action": "cancel",
+					"class": "btn"
 				},
 				"btnRegister": {
 					"type": "button",
@@ -187,15 +185,16 @@
 					"height": 28,
 					"text": "登録",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
 					"method": "ObjectMethods/btnRegister.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"class": "btn"
 				}
 			}
 		}
 	],
-	"method": "method.4dm"
+	"method": "method.4dm",
+	"fluentUI": true
 }

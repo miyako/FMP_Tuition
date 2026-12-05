@@ -5,6 +5,7 @@
 #DECLARE($formName : Text) : Object
 
 ON ERR CALL("gui_on_err"; ek global)
+gui_scheme
 CALL WORKER("gui_guard"; Formula(gui_guard); 60)
 
 Case of

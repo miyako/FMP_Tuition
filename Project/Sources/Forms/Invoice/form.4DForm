@@ -16,7 +16,6 @@
 	],
 	"windowTitle": "生徒別請求書",
 	"destination": "detailScreen",
-	"colorScheme": "light",
 	"menuBar": "Menu Bar #1",
 	"width": 760,
 	"height": 640,
@@ -32,8 +31,7 @@
 					"top": 0,
 					"width": 760,
 					"height": 56,
-					"fill": "#AFCFE5",
-					"stroke": "transparent"
+					"class": "banner"
 				},
 				"bannerTitle": {
 					"type": "text",
@@ -43,8 +41,8 @@
 					"height": 32,
 					"text": "生徒別請求書",
 					"fontSize": 22,
-					"stroke": "#FFFFFF",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "onBanner"
 				},
 				"issue": {
 					"type": "input",
@@ -58,10 +56,10 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#FFFFFF",
 					"focusable": false,
 					"borderStyle": "none",
-					"textAlign": "right"
+					"textAlign": "right",
+					"class": "onBanner"
 				},
 				"name": {
 					"type": "input",
@@ -75,7 +73,7 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#1A1A1A",
+					"stroke": "automatic",
 					"focusable": false,
 					"borderStyle": "none",
 					"textAlign": "left",
@@ -93,10 +91,10 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#6B6B6B",
 					"focusable": false,
 					"borderStyle": "none",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"postal": {
 					"type": "input",
@@ -110,7 +108,7 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#1A1A1A",
+					"stroke": "automatic",
 					"focusable": false,
 					"borderStyle": "none",
 					"textAlign": "left"
@@ -127,7 +125,7 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#1A1A1A",
+					"stroke": "automatic",
 					"focusable": false,
 					"borderStyle": "none",
 					"textAlign": "left"
@@ -144,7 +142,7 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#1A1A1A",
+					"stroke": "automatic",
 					"focusable": false,
 					"borderStyle": "none",
 					"textAlign": "right"
@@ -157,8 +155,8 @@
 					"height": 20,
 					"text": "ご請求金額",
 					"fontSize": 13,
-					"stroke": "#6B6B6B",
-					"textAlign": "right"
+					"textAlign": "right",
+					"class": "muted"
 				},
 				"total": {
 					"type": "input",
@@ -172,7 +170,7 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#1A1A1A",
+					"stroke": "automatic",
 					"focusable": false,
 					"borderStyle": "none",
 					"textAlign": "right",
@@ -271,7 +269,9 @@
 							},
 							"numberFormat": "###,##0"
 						}
-					]
+					],
+					"alternateFill": "automaticAlternate",
+					"stroke": "automatic"
 				},
 				"msgText": {
 					"type": "input",
@@ -285,10 +285,10 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#D9534F",
 					"focusable": false,
 					"borderStyle": "none",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "note"
 				},
 				"btnCancel": {
 					"type": "button",
@@ -298,9 +298,9 @@
 					"height": 28,
 					"text": "閉じる",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
-					"action": "cancel"
+					"action": "cancel",
+					"class": "btn"
 				},
 				"btnPdf": {
 					"type": "button",
@@ -310,15 +310,16 @@
 					"height": 28,
 					"text": "PDFに保存",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
 					"method": "ObjectMethods/btnPdf.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"class": "btn"
 				}
 			}
 		}
 	],
-	"method": "method.4dm"
+	"method": "method.4dm",
+	"fluentUI": true
 }

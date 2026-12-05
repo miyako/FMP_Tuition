@@ -14,6 +14,8 @@ import sys
 from PIL import Image, ImageDraw
 
 BLUE = (61, 133, 198, 255)
+BLUE_DARK = (108, 180, 238, 255)  # _dark variant: 4D picks it in dark mode
+FILL_DARK = (42, 47, 53, 255)
 SS = 8  # supersampling
 
 ICONS = {
@@ -38,7 +40,7 @@ ICONS = {
 }
 
 
-def draw(shapes, size):
+def draw(shapes, size, ink=BLUE, paper=(255, 255, 255, 255)):
     big = size * SS
     k = big / 64
     w = max(1, round(2.5 * k))
@@ -48,22 +50,22 @@ def draw(shapes, size):
         kind = s[0]
         if kind == "rect":
             x, y, ww, hh = s[1:]
-            d.rectangle([x * k, y * k, (x + ww) * k, (y + hh) * k], outline=BLUE, width=w)
+            d.rectangle([x * k, y * k, (x + ww) * k, (y + hh) * k], outline=ink, width=w)
         elif kind == "fillrect":
             x, y, ww, hh = s[1:]
-            d.rectangle([x * k, y * k, (x + ww) * k, (y + hh) * k], fill=(255, 255, 255, 255))
+            d.rectangle([x * k, y * k, (x + ww) * k, (y + hh) * k], fill=paper)
         elif kind == "line":
             x1, y1, x2, y2 = s[1:]
-            d.line([x1 * k, y1 * k, x2 * k, y2 * k], fill=BLUE, width=w)
+            d.line([x1 * k, y1 * k, x2 * k, y2 * k], fill=ink, width=w)
         elif kind == "poly":
-            d.line([(x * k, y * k) for x, y in s[1]], fill=BLUE, width=w, joint="curve")
+            d.line([(x * k, y * k) for x, y in s[1]], fill=ink, width=w, joint="curve")
         elif kind in ("circle", "fillcircle"):
             cx, cy, r = s[1:]
             box = [(cx - r) * k, (cy - r) * k, (cx + r) * k, (cy + r) * k]
             if kind == "circle":
-                d.ellipse(box, outline=BLUE, width=w)
+                d.ellipse(box, outline=ink, width=w)
             else:
-                d.ellipse(box, fill=(255, 255, 255, 255))
+                d.ellipse(box, fill=paper)
     return im.resize((size, size), Image.LANCZOS)
 
 
@@ -72,6 +74,8 @@ def main(out):
     for name, shapes in ICONS.items():
         draw(shapes, 64).save(os.path.join(out, f"{name}.png"))
         draw(shapes, 128).save(os.path.join(out, f"{name}@2x.png"))
+        draw(shapes, 64, BLUE_DARK, FILL_DARK).save(os.path.join(out, f"{name}_dark.png"))
+        draw(shapes, 128, BLUE_DARK, FILL_DARK).save(os.path.join(out, f"{name}_dark@2x.png"))
         print("icon", name)
 
 

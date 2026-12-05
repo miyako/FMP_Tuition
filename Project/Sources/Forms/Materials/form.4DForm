@@ -16,7 +16,6 @@
 	],
 	"windowTitle": "教材",
 	"destination": "detailScreen",
-	"colorScheme": "light",
 	"menuBar": "Menu Bar #1",
 	"width": 1000,
 	"height": 600,
@@ -32,8 +31,7 @@
 					"top": 0,
 					"width": 1000,
 					"height": 68,
-					"fill": "#AFCFE5",
-					"stroke": "transparent"
+					"class": "banner"
 				},
 				"bannerTitle": {
 					"type": "text",
@@ -43,8 +41,8 @@
 					"height": 40,
 					"text": "教材",
 					"fontSize": 28,
-					"stroke": "#FFFFFF",
-					"textAlign": "center"
+					"textAlign": "center",
+					"class": "onBanner"
 				},
 				"btnHome": {
 					"type": "button",
@@ -54,14 +52,14 @@
 					"height": 28,
 					"text": "‹  Home",
 					"fontSize": 16,
-					"stroke": "#FFFFFF",
 					"focusable": false,
 					"method": "ObjectMethods/btnHome.4dm",
 					"events": [
 						"onClick"
 					],
 					"style": "toolbar",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "onBanner"
 				},
 				"btnShowAll": {
 					"type": "button",
@@ -71,13 +69,13 @@
 					"height": 28,
 					"text": "全件表示",
 					"fontSize": 15,
-					"stroke": "#FFFFFF",
 					"focusable": false,
 					"method": "ObjectMethods/btnShowAll.4dm",
 					"events": [
 						"onClick"
 					],
-					"style": "toolbar"
+					"style": "toolbar",
+					"class": "onBanner"
 				},
 				"countText": {
 					"type": "input",
@@ -91,10 +89,10 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#6B6B6B",
 					"focusable": false,
 					"borderStyle": "none",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"itemList": {
 					"type": "listbox",
@@ -178,7 +176,9 @@
 					"method": "ObjectMethods/itemList.4dm",
 					"events": [
 						"onSelectionChange"
-					]
+					],
+					"alternateFill": "automaticAlternate",
+					"stroke": "automatic"
 				},
 				"editBox": {
 					"type": "rectangle",
@@ -186,8 +186,7 @@
 					"top": 108,
 					"width": 320,
 					"height": 300,
-					"fill": "#F4F7FA",
-					"stroke": "#D5DDE5"
+					"class": "panel"
 				},
 				"editTitle": {
 					"type": "input",
@@ -201,7 +200,7 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#1A1A1A",
+					"stroke": "automatic",
 					"focusable": false,
 					"borderStyle": "none",
 					"textAlign": "left",
@@ -215,8 +214,8 @@
 					"height": 18,
 					"text": "カテゴリ",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"efld0": {
 					"type": "input",
@@ -229,8 +228,8 @@
 					"fontSize": 13,
 					"multiline": "no",
 					"enterable": true,
-					"fill": "#FFFFFF",
-					"stroke": "#1A1A1A"
+					"fill": "automatic",
+					"stroke": "automatic"
 				},
 				"elbl1": {
 					"type": "text",
@@ -240,8 +239,8 @@
 					"height": 18,
 					"text": "名称",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"efld1": {
 					"type": "input",
@@ -254,8 +253,8 @@
 					"fontSize": 13,
 					"multiline": "no",
 					"enterable": true,
-					"fill": "#FFFFFF",
-					"stroke": "#1A1A1A"
+					"fill": "automatic",
+					"stroke": "automatic"
 				},
 				"elbl2": {
 					"type": "text",
@@ -265,8 +264,8 @@
 					"height": 18,
 					"text": "金額（税込）",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"efld2": {
 					"type": "input",
@@ -279,8 +278,8 @@
 					"fontSize": 13,
 					"multiline": "no",
 					"enterable": true,
-					"fill": "#FFFFFF",
-					"stroke": "#1A1A1A"
+					"fill": "automatic",
+					"stroke": "automatic"
 				},
 				"elbl3": {
 					"type": "text",
@@ -290,15 +289,15 @@
 					"height": 18,
 					"text": "提供状況",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"ddAvail": {
 					"type": "dropdown",
 					"left": 676,
 					"top": 332,
 					"width": 140,
-					"height": 24,
+					"height": 27,
 					"dataSource": "Form.ddAvail",
 					"dataSourceTypeHint": "object",
 					"fontSize": 13
@@ -311,12 +310,12 @@
 					"height": 28,
 					"text": "新規",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
 					"method": "ObjectMethods/btnNew.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"class": "btn"
 				},
 				"btnDelete": {
 					"type": "button",
@@ -326,12 +325,12 @@
 					"height": 28,
 					"text": "削除",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
 					"method": "ObjectMethods/btnDelete.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"class": "btn"
 				},
 				"btnSave": {
 					"type": "button",
@@ -341,12 +340,12 @@
 					"height": 28,
 					"text": "保存",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
 					"method": "ObjectMethods/btnSave.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"class": "btn"
 				},
 				"msgText": {
 					"type": "input",
@@ -360,13 +359,14 @@
 					"multiline": "yes",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#D9534F",
 					"focusable": false,
 					"borderStyle": "none",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "note"
 				}
 			}
 		}
 	],
-	"method": "method.4dm"
+	"method": "method.4dm",
+	"fluentUI": true
 }

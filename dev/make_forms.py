@@ -6,8 +6,11 @@ usage: python3 -I dev/make_forms.py Project/Sources/Forms
 Forms are generated, object methods are hand-written: patch this script and
 regenerate instead of editing a form.4DForm by hand (4dfmp12 skill, step 8).
 The look follows the original FileMaker layouts (light blue banner, white
-title, white canvas); every form pins colorScheme "light" because the
-original is a fixed light design (decision recorded in FINDINGS.md).
+title). Colours are not written into the forms: themify() turns every
+palette colour into a CSS class (Project/Sources/styleSheets*.css carries
+the light/dark values and the Liquid Glass / Fluent UI rules), because a
+colour in the form JSON always beats the stylesheet (4dcss skill). Only the
+print form keeps fixed colours and colorScheme "light" (paper is white).
 """
 import json
 import os
@@ -22,6 +25,51 @@ MENU_BAR = "Menu Bar #1"
 # a Date held in a plain Form property shows a 2-digit year with systemShort
 # ("26/12/05") while entity-bound dates show "2007/05/25" (4D 21.2 100711)
 FORM_DATE = "systemLong blankIfNull"
+PANEL_FILL, PANEL_LINE = "#F4F7FA", "#D5DDE5"
+DROPDOWN_H = 27  # Liquid Glass draws dropdowns below 27 px flat and square (4dcss)
+
+# palette colour -> CSS class (values per scheme/theme in styleSheets*.css)
+STROKE_CLASS = {"#FFFFFF": "onBanner", GREY: "muted", NOTE: "note", ACCENT: "tile"}
+
+
+def themify(form):
+    """replace fixed colours with classes / automatic; screen forms only"""
+    form.pop("colorScheme", None)
+    form["fluentUI"] = True  # opt-in on Windows, ignored on macOS
+    for page in form["pages"]:
+        for o in page["objects"].values():
+            cls = [c for c in o.get("class", "").split() if c]
+            t = o["type"]
+            fill, stroke = o.get("fill"), o.get("stroke")
+            if t == "rectangle":
+                if fill == BLUE:
+                    cls.append("banner")
+                elif fill == PANEL_FILL:
+                    cls.append("panel")
+                o.pop("fill", None)
+                o.pop("stroke", None)
+            elif t == "button":
+                if stroke in STROKE_CLASS:
+                    cls.append(STROKE_CLASS[stroke])
+                elif o.get("style") != "toolbar":
+                    cls.append("btn")  # caption colour per theme (face colour differs)
+                o.pop("stroke", None)
+            else:
+                if stroke in STROKE_CLASS:
+                    cls.append(STROKE_CLASS[stroke])
+                    o.pop("stroke")
+                elif stroke == INK or (stroke is None and t in ("text", "input")):
+                    o["stroke"] = "automatic"
+                if fill == "#FFFFFF":
+                    o["fill"] = "automatic"
+            if t == "dropdown":
+                o["height"] = DROPDOWN_H
+            if t == "listbox":
+                o["alternateFill"] = "automaticAlternate"
+                o["stroke"] = "automatic"
+            if cls:
+                o["class"] = " ".join(dict.fromkeys(cls))
+    return form
 
 
 def form(title, width, height, objects, events=("onLoad",), method=True, extra=None):
@@ -281,7 +329,7 @@ def student_detail():
                            dataSourceTypeHint="date", dateFormat="systemShort blankIfNull")
     # bank account box
     by = y0 + 6 * step + 4
-    objs["acctBox"] = rect(R, by, W - R - 20, 88, "#F4F7FA", "#D5DDE5")
+    objs["acctBox"] = rect(R, by, W - R - 20, 88, PANEL_FILL, PANEL_LINE)
     objs["acctTitle"] = text(R + 10, by + 6, 120, 18, "口座", size=12, color=GREY, bold=True)
     objs["acctBank"] = field(R + 10, by + 28, 150, "Form.account.bankName", placeholder="金融機関名")
     objs["acctBankCode"] = field(R + 166, by + 28, 60, "Form.account.bankCode", placeholder="コード")
@@ -321,7 +369,7 @@ def master(title, W, H, list_cols, editor, source):
     objs["itemList"] = listbox(20, 108, lw, H - 128, source, list_cols, "itemList",
                                current="Form.current", events=("onSelectionChange",))
     x = lw + 40
-    objs["editBox"] = rect(x, 108, W - x - 20, 300, "#F4F7FA", "#D5DDE5")
+    objs["editBox"] = rect(x, 108, W - x - 20, 300, PANEL_FILL, PANEL_LINE)
     objs["editTitle"] = show(x + 16, 118, 300, 22, "Form.editTitle", size=14, bold=True)
     y = 156
     for i, (lab, kind, src, w) in enumerate(editor):
@@ -397,7 +445,7 @@ def charges():
     ], "chargeList", current="Form.current", selected="Form.selected", mode="multiple",
         events=("onSelectionChange", "onDoubleClick", "onDataChange"))
     y = 672
-    objs["editBox"] = rect(20, y, W - 40, 40, "#F4F7FA", "#D5DDE5")
+    objs["editBox"] = rect(20, y, W - 40, 40, PANEL_FILL, PANEL_LINE)
     objs["editLabel"] = text(32, y + 11, 150, 18, "選択した明細を変更：", size=12, color=GREY)
     objs["ddPayEdit"] = dropdown(186, y + 8, 120, "Form.ddPayEdit")
     objs["ddStatusEdit"] = dropdown(316, y + 8, 110, "Form.ddStatusEdit")
@@ -578,8 +626,11 @@ def main(root):
     for name, fn in FORMS.items():
         d = os.path.join(root, name)
         os.makedirs(d, exist_ok=True)
+        f = fn()
+        if name != "InvoicePrint":
+            f = themify(f)
         with open(os.path.join(d, "form.4DForm"), "w", encoding="utf-8") as fh:
-            json.dump(fn(), fh, ensure_ascii=False, indent="\t")
+            json.dump(f, fh, ensure_ascii=False, indent="\t")
             fh.write("\n")
         print("wrote", name)
 

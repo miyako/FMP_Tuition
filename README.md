@@ -55,6 +55,29 @@ headless gate (`dev/run-tests.sh`): the static templates, and the forms
 after their real On Load code ran with no window (list-box rows and button
 captions are not drawn by that renderer; see FINDINGS.md, item 6).
 
+## Appearance: dark mode, Liquid Glass, Fluent UI
+
+The forms carry CSS classes instead of colours; the palette lives in
+`Project/Sources/styleSheets.css` (light / dark), the theme rules in
+`styleSheets_mac.css` (Liquid Glass) and `styleSheets_windows.css`
+(Fluent UI). Push buttons are 28–32 px and dropdowns 27 px, so Liquid Glass
+draws them all with its rounded chrome; the tile icons have `_dark` variants.
+
+| | Light | Dark |
+|---|---|---|
+| **4D 21.2** (classic) | ![](Documentation/screenshots/themes/21.2-light_StudentDetail.png) | ![](Documentation/screenshots/themes/21.2-dark_StudentDetail.png) |
+| **4D 21 R5, macOS 27** (Liquid Glass) | ![](Documentation/screenshots/themes/21R5-light_Charges.png) | ![](Documentation/screenshots/themes/21R5-dark_Home.png) |
+
+* **Dark mode** — verified on 4D 21.2 and 21 R5 (runtime captures of every
+  form in both schemes, `SCHEME=dark dev/run-gui.sh`).
+* **Liquid Glass** — verified on 4D 21 R5 (100227) on macOS 27: the project
+  keeps its 21.2 target and 21 R5 applies Liquid Glass to it (`FORM theme`
+  = `LiquidGlass` logged in every capture). On 4D 21.2 the `liquid-glass`
+  rules simply never match.
+* **Fluent UI** — every screen form opts in (`"fluentUI": true`) and
+  `styleSheets_windows.css` has `fluent-ui` rules, but this is **unverified**:
+  it needs Windows 11 with 4D 21 R2 or later and was never captured there.
+
 ## Structure
 
 - Business logic lives in project methods that the forms call and the
@@ -77,6 +100,10 @@ dev/run-tests.sh               # static gates + tool4d suite + headless render +
 ENGINE=4d dev/run-tests.sh     # the suite under licensed 4D --headless instead
 dev/run-gui.sh                 # 4D GUI: runtime capture of every form + smoke test of the real path
                                # (skips with rc 2 when the console is locked)
+SCHEME=dark dev/run-gui.sh     # the same in dark mode (captures flattened onto the window colour)
+APP="/Applications/4D 21 R5 (100227)/4D.app" \
+TOOL4D="/Applications/4D 21 R5 (100227)/tool4d.app/Contents/MacOS/tool4d" \
+  dev/run-gui.sh               # Liquid Glass (4D 21 R3+ on macOS 26+)
 ```
 
 `dev/run-tests.sh` ends with `RESULT: PASS` when every gate passes: catalog

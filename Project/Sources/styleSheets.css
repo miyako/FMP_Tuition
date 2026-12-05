@@ -1,0 +1,46 @@
+/* FMP_Tuition — light / dark palette (all platforms).
+   The forms carry classes, not colours (dev/make_forms.py, themify): a colour
+   in the form JSON would always beat these rules. Theme-specific rules
+   (Liquid Glass, Fluent UI) are in styleSheets_mac.css / styleSheets_windows.css.
+   Rules are given on the bare class and on the type.class selector because
+   4D does not always match the compound form (4dcss skill). */
+
+@media (prefers-color-scheme: light) {
+	/* the light-blue band of the original FileMaker layouts */
+	.banner { fill: #AFCFE5; stroke: transparent; }
+	rectangle.banner { fill: #AFCFE5; stroke: transparent; }
+	.onBanner { stroke: #FFFFFF; }
+	button.onBanner { stroke: #FFFFFF; }
+
+	.panel { fill: #F4F7FA; stroke: #D5DDE5; }
+	rectangle.panel { fill: #F4F7FA; stroke: #D5DDE5; }
+
+	.muted { stroke: #6B6B6B; }
+	button.muted { stroke: #6B6B6B; }
+	.note { stroke: #D9534F; }
+	.tile { stroke: #3D85C6; }
+	button.tile { stroke: #3D85C6; }
+
+	.btn { stroke: #1A1A1A; }
+	button.btn { stroke: #1A1A1A; }
+}
+
+@media (prefers-color-scheme: dark) {
+	/* same hue, lower luminance: white captions keep their contrast */
+	.banner { fill: #2E4D66; stroke: transparent; }
+	rectangle.banner { fill: #2E4D66; stroke: transparent; }
+	.onBanner { stroke: #EAF2F8; }
+	button.onBanner { stroke: #EAF2F8; }
+
+	.panel { fill: #2A2F35; stroke: #3E4650; }
+	rectangle.panel { fill: #2A2F35; stroke: #3E4650; }
+
+	.muted { stroke: #A0A0A0; }
+	button.muted { stroke: #A0A0A0; }
+	.note { stroke: #FF7B72; }
+	.tile { stroke: #6CB4EE; }
+	button.tile { stroke: #6CB4EE; }
+
+	/* the push-button caption colour depends on the face, which depends on
+	   the form theme: set per theme in styleSheets_mac.css / _windows.css */
+}

@@ -670,8 +670,23 @@
 			<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
 		</field_ref>
 	</index>
+	<index kind="regular" uuid="C0030003000000000000000000000000" type="7">
+		<field_ref uuid="F0030003000000000000000000000000" name="legacyId">
+			<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0030016000000000000000000000000" type="3">
+		<field_ref uuid="F0030016000000000000000000000000" name="courseID">
+			<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
+		</field_ref>
+	</index>
 	<index kind="regular" unique_keys="true" uuid="C0040001000000000000000000000000" type="7">
 		<field_ref uuid="F0040001000000000000000000000000" name="id">
+			<table_ref uuid="A0040000000000000000000000000000" name="BankAccounts"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0040004000000000000000000000000" type="3">
+		<field_ref uuid="F0040004000000000000000000000000" name="studentID">
 			<table_ref uuid="A0040000000000000000000000000000" name="BankAccounts"/>
 		</field_ref>
 	</index>
@@ -680,74 +695,44 @@
 			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
 		</field_ref>
 	</index>
+	<index kind="regular" uuid="C0050004000000000000000000000000" type="3">
+		<field_ref uuid="F0050004000000000000000000000000" name="studentID">
+			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050006000000000000000000000000" type="3">
+		<field_ref uuid="F0050006000000000000000000000000" name="materialID">
+			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050008000000000000000000000000" type="3">
+		<field_ref uuid="F0050008000000000000000000000000" name="billingID">
+			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050010000000000000000000000000" type="7">
+		<field_ref uuid="F0050010000000000000000000000000" name="useDate">
+			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
+		</field_ref>
+	</index>
 	<index kind="regular" unique_keys="true" uuid="C0060001000000000000000000000000" type="7">
 		<field_ref uuid="F0060001000000000000000000000000" name="id">
+			<table_ref uuid="A0060000000000000000000000000000" name="Billings"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0060004000000000000000000000000" type="3">
+		<field_ref uuid="F0060004000000000000000000000000" name="studentID">
+			<table_ref uuid="A0060000000000000000000000000000" name="Billings"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0060006000000000000000000000000" type="3">
+		<field_ref uuid="F0060006000000000000000000000000" name="batchID">
 			<table_ref uuid="A0060000000000000000000000000000" name="Billings"/>
 		</field_ref>
 	</index>
 	<index kind="regular" unique_keys="true" uuid="C0070001000000000000000000000000" type="7">
 		<field_ref uuid="F0070001000000000000000000000000" name="id">
 			<table_ref uuid="A0070000000000000000000000000000" name="BillingBatches"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="false" uuid="C0030016000000000000000000000000" type="3">
-		<field_ref uuid="F0030016000000000000000000000000" name="courseID">
-			<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="false" uuid="C0040004000000000000000000000000" type="3">
-		<field_ref uuid="F0040004000000000000000000000000" name="studentID">
-			<table_ref uuid="A0040000000000000000000000000000" name="BankAccounts"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="false" uuid="C0050004000000000000000000000000" type="3">
-		<field_ref uuid="F0050004000000000000000000000000" name="studentID">
-			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="false" uuid="C0050006000000000000000000000000" type="3">
-		<field_ref uuid="F0050006000000000000000000000000" name="materialID">
-			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="false" uuid="C0050008000000000000000000000000" type="3">
-		<field_ref uuid="F0050008000000000000000000000000" name="billingID">
-			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="false" uuid="C0060004000000000000000000000000" type="3">
-		<field_ref uuid="F0060004000000000000000000000000" name="studentID">
-			<table_ref uuid="A0060000000000000000000000000000" name="Billings"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="false" uuid="C0060006000000000000000000000000" type="3">
-		<field_ref uuid="F0060006000000000000000000000000" name="batchID">
-			<table_ref uuid="A0060000000000000000000000000000" name="Billings"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="false" uuid="C0050016000000000000000000000000" type="7">
-		<field_ref uuid="F0050016000000000000000000000000" name="status">
-			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="false" uuid="C0050010000000000000000000000000" type="7">
-		<field_ref uuid="F0050010000000000000000000000000" name="useDate">
-			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="false" uuid="C0030005000000000000000000000000" type="7">
-		<field_ref uuid="F0030005000000000000000000000000" name="kana">
-			<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="false" uuid="C0030003000000000000000000000000" type="7">
-		<field_ref uuid="F0030003000000000000000000000000" name="legacyId">
-			<table_ref uuid="A0030000000000000000000000000000" name="Students"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="false" uuid="C0050015000000000000000000000000" type="7">
-		<field_ref uuid="F0050015000000000000000000000000" name="paymentMethod">
-			<table_ref uuid="A0050000000000000000000000000000" name="Charges"/>
 		</field_ref>
 	</index>
 	<base_extra>

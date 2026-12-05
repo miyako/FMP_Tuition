@@ -16,7 +16,6 @@
 	],
 	"windowTitle": "利用明細",
 	"destination": "detailScreen",
-	"colorScheme": "light",
 	"menuBar": "Menu Bar #1",
 	"width": 1280,
 	"height": 800,
@@ -32,8 +31,7 @@
 					"top": 0,
 					"width": 1280,
 					"height": 68,
-					"fill": "#AFCFE5",
-					"stroke": "transparent"
+					"class": "banner"
 				},
 				"bannerTitle": {
 					"type": "text",
@@ -43,8 +41,8 @@
 					"height": 40,
 					"text": "利用明細",
 					"fontSize": 28,
-					"stroke": "#FFFFFF",
-					"textAlign": "center"
+					"textAlign": "center",
+					"class": "onBanner"
 				},
 				"btnHome": {
 					"type": "button",
@@ -54,14 +52,14 @@
 					"height": 28,
 					"text": "‹  Home",
 					"fontSize": 16,
-					"stroke": "#FFFFFF",
 					"focusable": false,
 					"method": "ObjectMethods/btnHome.4dm",
 					"events": [
 						"onClick"
 					],
 					"style": "toolbar",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "onBanner"
 				},
 				"btnShowAll": {
 					"type": "button",
@@ -71,13 +69,13 @@
 					"height": 28,
 					"text": "全件表示",
 					"fontSize": 15,
-					"stroke": "#FFFFFF",
 					"focusable": false,
 					"method": "ObjectMethods/btnShowAll.4dm",
 					"events": [
 						"onClick"
 					],
-					"style": "toolbar"
+					"style": "toolbar",
+					"class": "onBanner"
 				},
 				"btnPurchase": {
 					"type": "button",
@@ -87,13 +85,13 @@
 					"height": 28,
 					"text": "教材購入",
 					"fontSize": 15,
-					"stroke": "#FFFFFF",
 					"focusable": false,
 					"method": "ObjectMethods/btnPurchase.4dm",
 					"events": [
 						"onClick"
 					],
-					"style": "toolbar"
+					"style": "toolbar",
+					"class": "onBanner"
 				},
 				"btnTuition": {
 					"type": "button",
@@ -103,13 +101,13 @@
 					"height": 28,
 					"text": "月謝登録",
 					"fontSize": 15,
-					"stroke": "#FFFFFF",
 					"focusable": false,
 					"method": "ObjectMethods/btnTuition.4dm",
 					"events": [
 						"onClick"
 					],
-					"style": "toolbar"
+					"style": "toolbar",
+					"class": "onBanner"
 				},
 				"notice": {
 					"type": "text",
@@ -119,8 +117,8 @@
 					"height": 20,
 					"text": "ステータスが未請求の場合、請求データを作成できます。支払方法を設定してください。",
 					"fontSize": 14,
-					"stroke": "#D9534F",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "note"
 				},
 				"searchBox": {
 					"type": "input",
@@ -133,8 +131,8 @@
 					"fontSize": 13,
 					"multiline": "no",
 					"enterable": true,
-					"fill": "#FFFFFF",
-					"stroke": "#1A1A1A",
+					"fill": "automatic",
+					"stroke": "automatic",
 					"placeholder": "クイック検索のキーワードを入力",
 					"method": "ObjectMethods/searchBox.4dm",
 					"events": [
@@ -150,15 +148,15 @@
 					"height": 18,
 					"text": "利用年月",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"ddMonth": {
 					"type": "dropdown",
 					"left": 20,
 					"top": 122,
 					"width": 130,
-					"height": 24,
+					"height": 27,
 					"dataSource": "Form.ddMonth",
 					"dataSourceTypeHint": "object",
 					"fontSize": 13,
@@ -175,15 +173,15 @@
 					"height": 18,
 					"text": "種類",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"ddKind": {
 					"type": "dropdown",
 					"left": 166,
 					"top": 122,
 					"width": 110,
-					"height": 24,
+					"height": 27,
 					"dataSource": "Form.ddKind",
 					"dataSourceTypeHint": "object",
 					"fontSize": 13,
@@ -200,15 +198,15 @@
 					"height": 18,
 					"text": "支払方法",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"ddPayFilter": {
 					"type": "dropdown",
 					"left": 292,
 					"top": 122,
 					"width": 120,
-					"height": 24,
+					"height": 27,
 					"dataSource": "Form.ddPayFilter",
 					"dataSourceTypeHint": "object",
 					"fontSize": 13,
@@ -225,15 +223,15 @@
 					"height": 18,
 					"text": "ステータス",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"ddStatusFilter": {
 					"type": "dropdown",
 					"left": 428,
 					"top": 122,
 					"width": 120,
-					"height": 24,
+					"height": 27,
 					"dataSource": "Form.ddStatusFilter",
 					"dataSourceTypeHint": "object",
 					"fontSize": 13,
@@ -254,10 +252,10 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#6B6B6B",
 					"focusable": false,
 					"borderStyle": "none",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"summaryText": {
 					"type": "input",
@@ -271,10 +269,10 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#6B6B6B",
 					"focusable": false,
 					"borderStyle": "none",
-					"textAlign": "right"
+					"textAlign": "right",
+					"class": "muted"
 				},
 				"chargeList": {
 					"type": "listbox",
@@ -470,7 +468,9 @@
 						"onSelectionChange",
 						"onDoubleClick",
 						"onDataChange"
-					]
+					],
+					"alternateFill": "automaticAlternate",
+					"stroke": "automatic"
 				},
 				"editBox": {
 					"type": "rectangle",
@@ -478,8 +478,7 @@
 					"top": 672,
 					"width": 1240,
 					"height": 40,
-					"fill": "#F4F7FA",
-					"stroke": "#D5DDE5"
+					"class": "panel"
 				},
 				"editLabel": {
 					"type": "text",
@@ -489,15 +488,15 @@
 					"height": 18,
 					"text": "選択した明細を変更：",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"ddPayEdit": {
 					"type": "dropdown",
 					"left": 186,
 					"top": 680,
 					"width": 120,
-					"height": 24,
+					"height": 27,
 					"dataSource": "Form.ddPayEdit",
 					"dataSourceTypeHint": "object",
 					"fontSize": 13
@@ -507,7 +506,7 @@
 					"left": 316,
 					"top": 680,
 					"width": 110,
-					"height": 24,
+					"height": 27,
 					"dataSource": "Form.ddStatusEdit",
 					"dataSourceTypeHint": "object",
 					"fontSize": 13
@@ -520,8 +519,8 @@
 					"height": 18,
 					"text": "入金日",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"paidEdit": {
 					"type": "input",
@@ -534,8 +533,8 @@
 					"fontSize": 13,
 					"multiline": "no",
 					"enterable": true,
-					"fill": "#FFFFFF",
-					"stroke": "#1A1A1A",
+					"fill": "automatic",
+					"stroke": "automatic",
 					"dateFormat": "systemLong blankIfNull"
 				},
 				"btnApply": {
@@ -546,12 +545,12 @@
 					"height": 28,
 					"text": "変更を適用",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
 					"method": "ObjectMethods/btnApply.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"class": "btn"
 				},
 				"btnDelete": {
 					"type": "button",
@@ -561,12 +560,12 @@
 					"height": 28,
 					"text": "明細を削除",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
 					"method": "ObjectMethods/btnDelete.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"class": "btn"
 				},
 				"btnCheckAll": {
 					"type": "button",
@@ -576,12 +575,12 @@
 					"height": 32,
 					"text": "全選択",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
 					"method": "ObjectMethods/btnCheckAll.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"class": "btn"
 				},
 				"btnClearAll": {
 					"type": "button",
@@ -591,12 +590,12 @@
 					"height": 32,
 					"text": "全選択クリア",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
 					"method": "ObjectMethods/btnClearAll.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"class": "btn"
 				},
 				"msgText": {
 					"type": "input",
@@ -610,10 +609,10 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#D9534F",
 					"focusable": false,
 					"borderStyle": "none",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "note"
 				},
 				"btnBilling": {
 					"type": "button",
@@ -623,16 +622,17 @@
 					"height": 32,
 					"text": "請求データ作成",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
 					"method": "ObjectMethods/btnBilling.4dm",
 					"events": [
 						"onClick"
 					],
-					"fontWeight": "bold"
+					"fontWeight": "bold",
+					"class": "btn"
 				}
 			}
 		}
 	],
-	"method": "method.4dm"
+	"method": "method.4dm",
+	"fluentUI": true
 }

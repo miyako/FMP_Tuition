@@ -9,12 +9,12 @@ var $file : 4D.File
 var $state : Object
 
 FORM SCREENSHOT($pict)
-$file:=File("/PACKAGE/shots/smoke_"+$name+".png")
+$file:=File("/PACKAGE/shots/smoke_"+Replace string($name; "/"; "_")+".png")  // "コース/月謝"
 $file.parent.create()
 WRITE PICTURE FILE($file.platformPath; $pict; ".png")
 GET WINDOW RECT($l; $t; $r; $b; Current form window)
 FORM GET PROPERTIES(Current form name; $w; $h)
-$state:={}
+$state:={scheme: FORM Get color scheme; theme: Try(Formula from string("FORM theme").call())}  // FORM theme: 21 R3+
 If (Form.summaryText#Null)
 	$state.summaryText:=Form.summaryText
 End if

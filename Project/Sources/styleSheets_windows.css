@@ -1,0 +1,17 @@
+/* FMP_Tuition — Windows form themes. UNVERIFIED: written on macOS, never
+   captured on Windows (FINDINGS.md). Every screen form opts in with
+   "fluentUI": true; Fluent UI needs Windows 11, 4D 21 R2 or later and the
+   Windows App SDK, otherwise 4D falls back to win-classic.
+   win-classic has no colour schemes, so the dark rules of styleSheets.css
+   never apply there. */
+
+@media (form-theme: fluent-ui) {
+	.panel { borderRadius: 8; }
+	rectangle.panel { borderRadius: 8; }
+
+	@media (prefers-color-scheme: dark) {
+		/* Fluent UI draws dark push-button faces in dark mode */
+		.btn { stroke: #F2F2F2; }
+		button.btn { stroke: #F2F2F2; }
+	}
+}

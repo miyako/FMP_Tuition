@@ -1,0 +1,20 @@
+/* FMP_Tuition — macOS form themes.
+   mac-classic: 4D 21.2 and earlier, or macOS before Tahoe.
+   liquid-glass: macOS Tahoe (26) or later with 4D 21 R3 or later; on 4D 21.2
+   these rules never match. Push buttons are 28-32 px and dropdowns 27 px in
+   the forms, so every control gets the rounded Liquid Glass chrome (the
+   threshold is 27 px, 4dcss skill). */
+
+/* mac-classic needs no rule: on 4D 21.2 (100711) a push button draws a dark
+   face with a light caption in dark mode, and the caption follows the scheme
+   by itself (GUI capture, FINDINGS.md). */
+
+@media (form-theme: liquid-glass) {
+	.panel { borderRadius: 12; }
+	rectangle.panel { borderRadius: 12; }
+
+	@media (prefers-color-scheme: dark) {
+		.btn { stroke: #F2F2F2; }
+		button.btn { stroke: #F2F2F2; }
+	}
+}

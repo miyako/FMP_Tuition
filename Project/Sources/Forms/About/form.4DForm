@@ -16,7 +16,6 @@
 	],
 	"windowTitle": "このファイルについて",
 	"destination": "detailScreen",
-	"colorScheme": "light",
 	"menuBar": "Menu Bar #1",
 	"width": 560,
 	"height": 380,
@@ -32,8 +31,7 @@
 					"top": 0,
 					"width": 560,
 					"height": 56,
-					"fill": "#AFCFE5",
-					"stroke": "transparent"
+					"class": "banner"
 				},
 				"bannerTitle": {
 					"type": "text",
@@ -43,8 +41,8 @@
 					"height": 32,
 					"text": "このファイルについて",
 					"fontSize": 22,
-					"stroke": "#FFFFFF",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "onBanner"
 				},
 				"body": {
 					"type": "input",
@@ -58,7 +56,7 @@
 					"multiline": "yes",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#1A1A1A",
+					"stroke": "automatic",
 					"focusable": false,
 					"borderStyle": "none",
 					"textAlign": "left"
@@ -71,12 +69,13 @@
 					"height": 28,
 					"text": "閉じる",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
-					"action": "cancel"
+					"action": "cancel",
+					"class": "btn"
 				}
 			}
 		}
 	],
-	"method": "method.4dm"
+	"method": "method.4dm",
+	"fluentUI": true
 }

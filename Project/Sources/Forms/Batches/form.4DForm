@@ -16,7 +16,6 @@
 	],
 	"windowTitle": "請求データ作成履歴",
 	"destination": "detailScreen",
-	"colorScheme": "light",
 	"menuBar": "Menu Bar #1",
 	"width": 1100,
 	"height": 720,
@@ -32,8 +31,7 @@
 					"top": 0,
 					"width": 1100,
 					"height": 68,
-					"fill": "#AFCFE5",
-					"stroke": "transparent"
+					"class": "banner"
 				},
 				"bannerTitle": {
 					"type": "text",
@@ -43,8 +41,8 @@
 					"height": 40,
 					"text": "請求データ作成履歴",
 					"fontSize": 28,
-					"stroke": "#FFFFFF",
-					"textAlign": "center"
+					"textAlign": "center",
+					"class": "onBanner"
 				},
 				"btnHome": {
 					"type": "button",
@@ -54,14 +52,14 @@
 					"height": 28,
 					"text": "‹  Home",
 					"fontSize": 16,
-					"stroke": "#FFFFFF",
 					"focusable": false,
 					"method": "ObjectMethods/btnHome.4dm",
 					"events": [
 						"onClick"
 					],
 					"style": "toolbar",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "onBanner"
 				},
 				"btnSaveFile": {
 					"type": "button",
@@ -71,13 +69,13 @@
 					"height": 28,
 					"text": "ファイル保存",
 					"fontSize": 15,
-					"stroke": "#FFFFFF",
 					"focusable": false,
 					"method": "ObjectMethods/btnSaveFile.4dm",
 					"events": [
 						"onClick"
 					],
-					"style": "toolbar"
+					"style": "toolbar",
+					"class": "onBanner"
 				},
 				"countText": {
 					"type": "input",
@@ -91,10 +89,10 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#6B6B6B",
 					"focusable": false,
 					"borderStyle": "none",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"batchList": {
 					"type": "listbox",
@@ -178,7 +176,9 @@
 					"method": "ObjectMethods/batchList.4dm",
 					"events": [
 						"onSelectionChange"
-					]
+					],
+					"alternateFill": "automaticAlternate",
+					"stroke": "automatic"
 				},
 				"billTitle": {
 					"type": "text",
@@ -188,7 +188,7 @@
 					"height": 20,
 					"text": "請求データ",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
+					"stroke": "automatic",
 					"textAlign": "left",
 					"fontWeight": "bold"
 				},
@@ -285,7 +285,9 @@
 							},
 							"dateFormat": "systemShort blankIfNull"
 						}
-					]
+					],
+					"alternateFill": "automaticAlternate",
+					"stroke": "automatic"
 				},
 				"csvTitle": {
 					"type": "text",
@@ -295,7 +297,7 @@
 					"height": 20,
 					"text": "請求ファイル（CSV）",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
+					"stroke": "automatic",
 					"textAlign": "left",
 					"fontWeight": "bold"
 				},
@@ -312,12 +314,13 @@
 					"scrollbarVertical": "automatic",
 					"fontFamily": "Menlo",
 					"fontSize": 12,
-					"fill": "#FFFFFF",
-					"stroke": "#1A1A1A",
+					"fill": "automatic",
+					"stroke": "automatic",
 					"borderStyle": "solid"
 				}
 			}
 		}
 	],
-	"method": "method.4dm"
+	"method": "method.4dm",
+	"fluentUI": true
 }

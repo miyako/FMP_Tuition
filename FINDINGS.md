@@ -131,6 +131,45 @@ tool4d 21.2 LTS build 100695, skillset miyako/skills (`dist`, mounted as
     process). The first smoke run failed its "all windows in one process"
     check on that window, a harness bug; window assertions must exclude it.
 
+## Theming round — dark mode, Liquid Glass, Fluent UI
+
+14. **Colours moved from the forms to CSS classes.** A colour in the form
+    JSON always beats the stylesheet, so the generator's `themify()` pass
+    replaces every palette colour with a class (`banner`, `onBanner`,
+    `panel`, `muted`, `note`, `tile`, `btn`) or `automatic`, drops the
+    `colorScheme: "light"` pin and sets `"fluentUI": true`; only the
+    printed invoice keeps fixed colours. All gates still pass.
+15. **`form-theme` media queries are not evaluated on 4D 21.2 LTS.** A
+    `@media (form-theme: mac-classic) { @media (prefers-color-scheme: dark)
+    { .btn { stroke: #1A1A1A } } }` rule never applied on 21.2 (100711):
+    the captions stayed light. That was fortunate — on 21.2 a regular push
+    button draws a **dark face with a light caption** in dark mode, so the
+    rule (written from an older note that the face stays white) would have
+    made the captions dark-on-dark wherever it did match. It was removed;
+    `prefers-color-scheme` rules outside a `form-theme` query do apply on
+    21.2.
+16. **21 R5 applies Liquid Glass to a project that targets 21.2.** With
+    `compatibilityVersion` 2102 unchanged, 4D 21 R5 (100227) on macOS 27
+    reported `FORM theme` = `"LiquidGlass"` in every capture and applied
+    the `liquid-glass` rules (rounded panels, pill-shaped buttons and 27 px
+    dropdowns). The harness reads the theme with
+    `Try(Formula from string("FORM theme").call())`, which returns Null on
+    21.2 (the command does not exist there) without raising an error.
+17. **Dark captures need flattening.** `FORM SCREENSHOT` returns RGBA; in
+    dark appearance the page and the native controls are partly
+    transparent, so an unflattened capture shows white areas and
+    "invisible" inputs that are fine on screen. `run-gui.sh` now composites
+    every capture onto the scheme's window colour (4dcli
+    `flatten_screenshot.py`).
+18. **Sequential GUI launches occasionally vanish.** Even after waiting
+    for the previous instance to release the data file (`lsof`), about 1
+    launch in 10 exited without running its startup method (no output, no
+    error). Every capture and the smoke run now retry once; across 4 runs
+    (21.2 / 21 R5 × light / dark) every retry succeeded.
+19. **Fluent UI is unverified.** The forms opt in and
+    `styleSheets_windows.css` has `fluent-ui` rules, but nothing was
+    captured on Windows 11.
+
 ## Precautions against blocking the desktop
 
 - Every 4D run works on a scratch copy under `$TMPDIR` (outside the

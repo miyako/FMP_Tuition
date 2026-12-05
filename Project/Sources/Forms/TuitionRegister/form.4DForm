@@ -16,7 +16,6 @@
 	],
 	"windowTitle": "月謝登録",
 	"destination": "detailScreen",
-	"colorScheme": "light",
 	"menuBar": "Menu Bar #1",
 	"width": 900,
 	"height": 640,
@@ -32,8 +31,7 @@
 					"top": 0,
 					"width": 900,
 					"height": 56,
-					"fill": "#AFCFE5",
-					"stroke": "transparent"
+					"class": "banner"
 				},
 				"bannerTitle": {
 					"type": "text",
@@ -43,8 +41,8 @@
 					"height": 32,
 					"text": "月謝登録",
 					"fontSize": 22,
-					"stroke": "#FFFFFF",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "onBanner"
 				},
 				"intro": {
 					"type": "text",
@@ -54,8 +52,8 @@
 					"height": 36,
 					"text": "チェックした在籍中の生徒に、指定した利用日で月謝（コースの月謝・生徒の支払方法）を登録します。\n同じ月に月謝が登録済みの生徒は登録されません。",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"dateLabel": {
 					"type": "text",
@@ -65,8 +63,8 @@
 					"height": 18,
 					"text": "利用日",
 					"fontSize": 12,
-					"stroke": "#6B6B6B",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"useDate": {
 					"type": "input",
@@ -79,8 +77,8 @@
 					"fontSize": 13,
 					"multiline": "no",
 					"enterable": true,
-					"fill": "#FFFFFF",
-					"stroke": "#1A1A1A",
+					"fill": "automatic",
+					"stroke": "automatic",
 					"dateFormat": "systemLong blankIfNull"
 				},
 				"checkedText": {
@@ -95,10 +93,10 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#6B6B6B",
 					"focusable": false,
 					"borderStyle": "none",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "muted"
 				},
 				"studentList": {
 					"type": "listbox",
@@ -229,7 +227,9 @@
 					"method": "ObjectMethods/studentList.4dm",
 					"events": [
 						"onDataChange"
-					]
+					],
+					"alternateFill": "automaticAlternate",
+					"stroke": "automatic"
 				},
 				"btnCheckAll": {
 					"type": "button",
@@ -239,12 +239,12 @@
 					"height": 28,
 					"text": "全選択",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
 					"method": "ObjectMethods/btnCheckAll.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"class": "btn"
 				},
 				"btnClearAll": {
 					"type": "button",
@@ -254,12 +254,12 @@
 					"height": 28,
 					"text": "全選択クリア",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
 					"method": "ObjectMethods/btnClearAll.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"class": "btn"
 				},
 				"msgText": {
 					"type": "input",
@@ -273,10 +273,10 @@
 					"multiline": "no",
 					"enterable": false,
 					"fill": "transparent",
-					"stroke": "#D9534F",
 					"focusable": false,
 					"borderStyle": "none",
-					"textAlign": "left"
+					"textAlign": "left",
+					"class": "note"
 				},
 				"btnCancel": {
 					"type": "button",
@@ -286,9 +286,9 @@
 					"height": 28,
 					"text": "キャンセル",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
-					"action": "cancel"
+					"action": "cancel",
+					"class": "btn"
 				},
 				"btnRegister": {
 					"type": "button",
@@ -298,15 +298,16 @@
 					"height": 28,
 					"text": "登録",
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"focusable": false,
 					"method": "ObjectMethods/btnRegister.4dm",
 					"events": [
 						"onClick"
-					]
+					],
+					"class": "btn"
 				}
 			}
 		}
 	],
-	"method": "method.4dm"
+	"method": "method.4dm",
+	"fluentUI": true
 }

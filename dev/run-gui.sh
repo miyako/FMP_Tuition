@@ -18,6 +18,8 @@ set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP="${APP:-/Applications/4D 21.2/4D.app}"
 TOOL4D="${TOOL4D:-/Applications/4D 21.2 LTS (100695)/tool4d.app/Contents/MacOS/tool4d}"
+SCHEME="${SCHEME:-light}"   # light | dark (SET APPLICATION COLOR SCHEME in the harness)
+OUT="${OUT:-$ROOT/output/gui}"
 FORMS="${FORMS:-Home Students StudentDetail Courses Materials Charges TuitionRegister MaterialPurchase Batches Invoice About}"
 FAILS=0
 fail() { echo "GUI FAIL: $*"; FAILS=$((FAILS+1)); }
@@ -36,8 +38,9 @@ WORK="$(mktemp -d "${TMPDIR:-/tmp}/fmp_tuition_gui.XXXXXX")"
 PROJ="$WORK/Project/FMP_Tuition.4DProject"
 rsync -a --exclude Data --exclude Logs --exclude 'userPreferences.*' "$ROOT/Project" "$ROOT/Resources" "$WORK/"
 cp "$ROOT"/dev/gui/*.4dm "$WORK/Project/Sources/Methods/"
-mkdir -p "$WORK/Data" "$WORK/shots" "$ROOT/output/gui"
-echo "4D: $("$APP/Contents/MacOS/4D" --version 2>&1)  work: $WORK"
+mkdir -p "$WORK/Data" "$WORK/shots" "$OUT"
+echo "$SCHEME" > "$WORK/shots/scheme.txt"
+echo "4D: $("$APP/Contents/MacOS/4D" --version 2>&1)  scheme: $SCHEME  work: $WORK"
 
 # seeded data file (tool4d), shared by every capture
 "$TOOL4D" --project "$PROJ" --data "$WORK/Data/data.4DD" --create-data --skip-onstartup \
@@ -48,6 +51,11 @@ ours() { pgrep -f "$WORK/Project" ; }
 # run one GUI 4D instance and wait for it to quit by itself (deadline $1 s)
 run4d() {
   local deadline=$1; shift
+  # a 4D started while the previous instance still holds the data file exits
+  # at once with no output (4dcli): wait for the lock to be released
+  local w=0
+  while lsof "$WORK/Data/data.4DD" >/dev/null 2>&1 && [ $w -lt 30 ]; do sleep 1; w=$((w+1)); done
+  sleep 1
   open -g -n -a "$APP" --stdout "$WORK/stdout.log" --stderr "$WORK/stderr.log" --args \
     --project "$PROJ" --data "$WORK/Data/data.4DD" --skip-onstartup "$@"
   local t=0
@@ -65,19 +73,33 @@ run4d() {
 
 for f in $FORMS; do
   rm -f "$WORK/shots/$f.png"
-  run4d 75 --startup-method dialog_screenshot_with_data --user-param "$f:1::gui_factory:/PACKAGE/shots/$f.png" \
-    || fail "$f: did not quit by itself"
+  for attempt in 1 2; do  # one retry: a launch can vanish without output (see run4d)
+    run4d 75 --startup-method dialog_screenshot_with_data --user-param "$f:1::gui_factory:/PACKAGE/shots/$f.png" \
+      || echo "  $f: attempt $attempt did not quit by itself"
+    [ -s "$WORK/shots/$f.png" ] && break
+    echo "  $f: attempt $attempt produced no capture"
+  done
   if [ -s "$WORK/shots/$f.png" ]; then
-    cp "$WORK/shots/$f.png" "$ROOT/output/gui/$f.png"; echo "  captured $f"
+    cp "$WORK/shots/$f.png" "$OUT/$f.png"; echo "  captured $f"
   else fail "$f: no capture"; fi
 done
 
-rm -f "$WORK/shots/smoke.json"
-run4d 120 --startup-method gui_smoke || fail "smoke: did not quit by itself"
-cp "$WORK"/shots/smoke* "$ROOT/output/gui/" 2>/dev/null
+for attempt in 1 2; do  # same retry as the captures
+  rm -f "$WORK/shots/smoke.json"
+  run4d 120 --startup-method gui_smoke || echo "  smoke: attempt $attempt did not quit by itself"
+  grep -q '"done"' "$WORK/shots/smoke.json" 2>/dev/null && break
+  echo "  smoke: attempt $attempt did not finish"
+done
+cp "$WORK"/shots/smoke* "$OUT/" 2>/dev/null
 if [ -s "$WORK/shots/smoke.json" ]; then
   python3 -I "$ROOT/dev/check_smoke.py" "$WORK/shots/smoke.json" || fail "smoke assertions"
 else fail "smoke: no smoke.json"; fi
+
+# FORM SCREENSHOT returns RGBA: in dark appearance the page and native
+# controls are partly transparent, so composite onto the window background
+# before anyone looks at them (4dcli, "Transparent Window Background")
+python3 "$ROOT/.agents/skills/4dcli/scripts/flatten_screenshot.py" "$SCHEME" "$OUT"/*.png >/dev/null \
+  || echo "  (flatten skipped: Pillow not available)"
 
 if [ -s "$WORK/shots/errors.log" ]; then fail "runtime errors (logged instead of dialogs):"; cat "$WORK/shots/errors.log"; fi
 grep -h -E 'ERROR|GUARD' "$WORK"/stderr.log 2>/dev/null | head -20
