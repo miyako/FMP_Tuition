@@ -25,6 +25,13 @@ tool4d 21.2 LTS build 100695, skillset miyako/skills (`dist`, mounted as
   tool4d 21.2 LTS (100695) and under licensed `4D --headless` 21.2 (100711),
   including the per-student invoice printed to PDF; `Compile project`
   succeeds. A planted failure makes the harness report `RESULT: FAIL`.
+- **GUI (4D 21.2, 100711):** all 11 screen forms captured at runtime with
+  data, and a smoke test of the real path — `Start` → hub → each tile's
+  exact `OpenWindow` statement in the hub's form context (a second click
+  reuses the window), every window's size equal to its form canvas, the
+  利用明細 count line on screen equal to the original screenshot, and the
+  全選択 + 請求データ作成 flow in the form context (22 rows → 18 請求データ,
+  未請求 4 / 未入金 47 afterwards).
 
 ## Chokepoints and failures
 
@@ -39,7 +46,12 @@ tool4d 21.2 LTS build 100695, skillset miyako/skills (`dist`, mounted as
    at layer 2000/2001). tool4d and `4D --headless` are unaffected (the full
    suite ran in 3 s under `4D --headless` with the screen locked).
    `dev/run-gui.sh` now checks the lock first and exits `SKIPPED` (rc 2)
-   instead of burning deadlines.
+   instead of burning deadlines. Once the console was unlocked the same
+   script captured all 11 screen forms and passed all 20 smoke checks on
+   the first run that had a display. Mind the lock key itself: when the
+   console is unlocked `CGSSessionScreenIsLocked` is **absent** from the
+   session dictionary, not `0` — a wait loop testing for `0` never ends;
+   test for `1` (locked) instead.
 2. **`JSON Parse` types a plain `"yyyy-MM-dd"` string as a Date.**
    `{"d":"2007-05-25"}` → `Value type = Is date` (an ISO timestamp with
    `T…Z` and `""` stay Text). Passing it to a `Text` parameter fails at run
@@ -82,8 +94,8 @@ tool4d 21.2 LTS build 100695, skillset miyako/skills (`dist`, mounted as
 7. **A multiline input's vertical scroll bar is drawn outside its width.**
    Both the static template and the FORM LOAD render draw the CSV area of
    the history form 16 px wider than declared, past the right margin.
-   The width now reserves the bar. (Not yet confirmed in a GUI window — see
-   item 1.)
+   The width now reserves the bar; the GUI capture of the fixed form shows
+   the area ending exactly on the 20 px margin.
 8. **Licensed `4D --headless` prints PDF.** 21.2 (100711) wrote the
    invoice PDF through `OPEN PRINTING JOB` / `Print form` /
    `CLOSE PRINTING JOB` exactly like tool4d — a counter-measurement to the
@@ -100,6 +112,24 @@ tool4d 21.2 LTS build 100695, skillset miyako/skills (`dist`, mounted as
     path appears in the command being run, returning a PID that `ps`
     then calls invalid. Harmless in `run-gui.sh` (the path is not on its
     command line) but confusing in ad-hoc diagnosis.
+
+12. **GUI-only defects** (found by the 4D 21.2 captures, invisible to every
+    headless render):
+    - `bottomMargin: 0` puts the bottom button row on the window edge: the
+      canvas ends at the lowest object, so the margin *is* the gap.
+      Generated forms now use 20.
+    - A Date held in a plain `Form` property (`Form.useDate`) shows a
+      **two-digit year** (`26/12/05`) with `systemShort` and also with
+      `systemMedium`, while entity-bound date inputs with the same format
+      show `2007/05/25`. The `Form`-bound date inputs use `systemLong`
+      (`2026年12月5日 土曜日`) and are 190 px wide.
+    - An object-based dropdown with `index` −1 and an empty
+      `currentValue` renders as an empty control; the 教材 dropdown now
+      sets a placeholder (`教材を選択してください`).
+13. **`WINDOW LIST` in a GUI run started with `--skip-onstartup` includes
+    the Design Explorer** (`FMP_Tuition - エクスプローラー`, its own
+    process). The first smoke run failed its "all windows in one process"
+    check on that window, a harness bug; window assertions must exclude it.
 
 ## Precautions against blocking the desktop
 

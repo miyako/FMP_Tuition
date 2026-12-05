@@ -19,6 +19,7 @@ For each ($m; ds.Materials.query("isClosed = false").orderBy("legacyId asc"))
 	$labels.push($m.name+"　"+String($m.price; "###,##0")+" 円")
 End for each
 Form.ddMaterial:=DD_make($labels; Null)
+Form.ddMaterial.currentValue:="教材を選択してください"  // shown while index is -1
 Form.useDate:=Current date
 Form.message:=""
 MaterialPurchase_info

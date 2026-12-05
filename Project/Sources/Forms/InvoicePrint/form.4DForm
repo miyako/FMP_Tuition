@@ -10,7 +10,7 @@
 	"windowMaxWidth": 32767,
 	"windowMaxHeight": 32767,
 	"rightMargin": 0,
-	"bottomMargin": 0,
+	"bottomMargin": 20,
 	"events": [],
 	"windowTitle": "請求書",
 	"destination": "detailPrinter",

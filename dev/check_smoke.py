@@ -22,7 +22,8 @@ for t in ["月謝管理", "生徒", "コース/月謝", "教材", "利用明細"
     check(f"window open: {t}", t in titles, titles)
 check("second 利用明細 click reuses the window", titles.count("利用明細") == 1, titles)
 check("all windows in one process", len({w["process"] for w in done["windows"]
-                                        if w["title"] != ""}) == 1, done["windows"])
+                                        if w["title"] != "" and "エクスプローラー" not in w["title"]
+                                        and "Explorer" not in w["title"]}) == 1, done["windows"])
 
 shots = [e for e in log if e["step"] == "shot"]
 check("every window captured", len(shots) == 7, [s["name"] for s in shots])

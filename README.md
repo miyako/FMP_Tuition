@@ -11,7 +11,7 @@ material purchase), and creates **billing data** (請求データ) per student
 and payment method for a collection agency (収納代行業者), keeping a history
 of every billing run.
 
-![Hub](Documentation/screenshots/static_Home.png)
+![Hub](Documentation/screenshots/gui_Home.png)
 
 ## Running
 
@@ -42,15 +42,18 @@ The 請求データ作成 rule: only rows with ステータス 未請求 and a p
 method into one 請求データ row with the sum, become 未入金 with today's
 請求データ作成日, and the run is stored in 請求データ作成履歴 with its CSV.
 
-| 利用明細 (headless render with data) | 生徒別請求書 (PDF) |
+| 利用明細 | 生徒 |
 |---|---|
-| ![Charges](Documentation/screenshots/loaded_Charges.png) | ![Invoice PDF](Documentation/screenshots/invoice_pdf.png) |
+| ![Charges](Documentation/screenshots/gui_Charges.png) | ![Student](Documentation/screenshots/gui_StudentDetail.png) |
+| **月謝登録** | **生徒別請求書 (PDF)** |
+| ![Tuition](Documentation/screenshots/gui_TuitionRegister.png) | ![Invoice PDF](Documentation/screenshots/invoice_pdf.png) |
 
-The screenshots under `Documentation/screenshots/` are produced headlessly
-by `dev/run-tests.sh`: `static_*` are the forms' static templates,
-`loaded_*` are the forms after their real On Load code ran against the
-seeded data (list-box rows and button captions are not drawn by that
-renderer; see FINDINGS.md, item 6).
+`Documentation/screenshots/gui_*` are runtime captures from 4D 21.2
+(`dev/run-gui.sh`: each form opened with `DIALOG` on the seeded data,
+captured from inside the form). `static_*` and `loaded_*` come from the
+headless gate (`dev/run-tests.sh`): the static templates, and the forms
+after their real On Load code ran with no window (list-box rows and button
+captions are not drawn by that renderer; see FINDINGS.md, item 6).
 
 ## Structure
 
@@ -72,7 +75,8 @@ renderer; see FINDINGS.md, item 6).
 ```sh
 dev/run-tests.sh               # static gates + tool4d suite + headless render + compile
 ENGINE=4d dev/run-tests.sh     # the suite under licensed 4D --headless instead
-dev/run-gui.sh                 # full 4D GUI captures + smoke test (needs an unlocked console)
+dev/run-gui.sh                 # 4D GUI: runtime capture of every form + smoke test of the real path
+                               # (skips with rc 2 when the console is locked)
 ```
 
 `dev/run-tests.sh` ends with `RESULT: PASS` when every gate passes: catalog

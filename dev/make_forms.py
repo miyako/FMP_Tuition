@@ -19,6 +19,9 @@ ACCENT = "#3D85C6"    # tile titles / icons
 NOTE = "#D9534F"      # red notice line of the 利用明細 layout
 GREY = "#6B6B6B"
 MENU_BAR = "Menu Bar #1"
+# a Date held in a plain Form property shows a 2-digit year with systemShort
+# ("26/12/05") while entity-bound dates show "2007/05/25" (4D 21.2 100711)
+FORM_DATE = "systemLong blankIfNull"
 
 
 def form(title, width, height, objects, events=("onLoad",), method=True, extra=None):
@@ -31,7 +34,7 @@ def form(title, width, height, objects, events=("onLoad",), method=True, extra=N
         "windowMaxWidth": 32767,
         "windowMaxHeight": 32767,
         "rightMargin": 0,
-        "bottomMargin": 0,
+        "bottomMargin": 20,  # 0 put the bottom buttons on the window edge (GUI capture)
         "events": list(events),
         "windowTitle": title,
         "destination": "detailScreen",
@@ -399,8 +402,8 @@ def charges():
     objs["ddPayEdit"] = dropdown(186, y + 8, 120, "Form.ddPayEdit")
     objs["ddStatusEdit"] = dropdown(316, y + 8, 110, "Form.ddStatusEdit")
     objs["paidLabel"] = text(440, y + 11, 50, 18, "入金日", size=12, color=GREY)
-    objs["paidEdit"] = field(492, y + 8, 120, "Form.paidEdit", "date")
-    objs["btnApply"] = button(624, y + 6, 110, "変更を適用", name="btnApply")
+    objs["paidEdit"] = field(492, y + 8, 190, "Form.paidEdit", "date", dateFormat=FORM_DATE)
+    objs["btnApply"] = button(694, y + 6, 110, "変更を適用", name="btnApply")
     objs["btnDelete"] = button(W - 150, y + 6, 110, "明細を削除", name="btnDelete")
     by = H - 60
     objs["btnCheckAll"] = button(20, by, 110, "全選択", name="btnCheckAll", height=32)
@@ -420,8 +423,8 @@ def tuition_register():
                       "チェックした在籍中の生徒に、指定した利用日で月謝（コースの月謝・生徒の支払方法）を登録します。\n同じ月に月謝が登録済みの生徒は登録されません。",
                       size=12, color=GREY),
         "dateLabel": text(20, 118, 60, 18, "利用日", size=12, color=GREY),
-        "useDate": field(80, 114, 140, "Form.useDate", "date"),
-        "checkedText": show(240, 116, 300, 20, "Form.checkedText", size=12, color=GREY),
+        "useDate": field(80, 114, 190, "Form.useDate", "date", dateFormat=FORM_DATE),
+        "checkedText": show(290, 116, 300, 20, "Form.checkedText", size=12, color=GREY),
         "studentList": listbox(20, 150, W - 40, H - 230, "Form.students", [
             checkcol("cFlag", "This.tuitionFlag", 60, "登録"),
             col("cName", "This.name", 120, "生徒氏名"),
@@ -450,7 +453,7 @@ def material_purchase():
         "lblMaterial": label(20, 116, 90, "教材"),
         "ddMaterial": dropdown(120, 116, 400, "Form.ddMaterial", **om("ddMaterial", ["onDataChange"])),
         "lblDate": label(20, 152, 90, "利用日"),
-        "useDate": field(120, 152, 140, "Form.useDate", "date"),
+        "useDate": field(120, 152, 190, "Form.useDate", "date", dateFormat=FORM_DATE),
         "lblInfo": label(20, 190, 90, "金額・支払方法"),
         "info": show(120, 190, 400, 22, "Form.info"),
         "msgText": show(20, 236, W - 40, 20, "Form.message", size=12, color=NOTE),

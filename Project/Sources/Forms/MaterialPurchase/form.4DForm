@@ -10,7 +10,7 @@
 	"windowMaxWidth": 32767,
 	"windowMaxHeight": 32767,
 	"rightMargin": 0,
-	"bottomMargin": 0,
+	"bottomMargin": 20,
 	"events": [
 		"onLoad"
 	],
@@ -111,7 +111,7 @@
 					"type": "input",
 					"left": 120,
 					"top": 152,
-					"width": 140,
+					"width": 190,
 					"height": 24,
 					"dataSource": "Form.useDate",
 					"dataSourceTypeHint": "date",
@@ -120,7 +120,7 @@
 					"enterable": true,
 					"fill": "#FFFFFF",
 					"stroke": "#1A1A1A",
-					"dateFormat": "systemShort blankIfNull"
+					"dateFormat": "systemLong blankIfNull"
 				},
 				"lblInfo": {
 					"type": "text",

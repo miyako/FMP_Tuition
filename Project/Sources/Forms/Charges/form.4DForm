@@ -10,7 +10,7 @@
 	"windowMaxWidth": 32767,
 	"windowMaxHeight": 32767,
 	"rightMargin": 0,
-	"bottomMargin": 0,
+	"bottomMargin": 20,
 	"events": [
 		"onLoad"
 	],
@@ -527,7 +527,7 @@
 					"type": "input",
 					"left": 492,
 					"top": 680,
-					"width": 120,
+					"width": 190,
 					"height": 24,
 					"dataSource": "Form.paidEdit",
 					"dataSourceTypeHint": "date",
@@ -536,11 +536,11 @@
 					"enterable": true,
 					"fill": "#FFFFFF",
 					"stroke": "#1A1A1A",
-					"dateFormat": "systemShort blankIfNull"
+					"dateFormat": "systemLong blankIfNull"
 				},
 				"btnApply": {
 					"type": "button",
-					"left": 624,
+					"left": 694,
 					"top": 678,
 					"width": 110,
 					"height": 28,
